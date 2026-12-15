@@ -4,7 +4,7 @@ Tags: ai, metadata, privacy, media, content credentials
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.25
+Stable tag: 0.1.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Inspect and clean technical AI-provenance metadata from WordPress posts, pages, 
 
 AI Watermark Remover is a local, administrator-only utility. It reports technical indicators such as C2PA/JUMBF-like image metadata and invisible Unicode carrier characters. These indicators are evidence about file or text provenance; they are not proof that content was authored by AI or by a human.
 
-Free 0.1.25 includes:
+Free 0.1.26 includes:
 
 * Individual scan and clean for posts and pages, including text built with Elementor.
 * Individual scan and clean for JPEG, PNG, and WebP attachments.
@@ -38,7 +38,7 @@ If a registered image size is missing, unsafe, unreadable, or has a format misma
 
 == Privacy ==
 
-No external service is used by Free 0.1.25. Scan reports store hashes, technical findings, and object IDs in site-owned database tables; raw post content and raw image bytes are not stored in reports. New image rollback backups are encrypted at rest using a key derived from the site's WordPress salts, and web-server deny files remain defense in depth where supported. Backups and plugin data are preserved unconditionally on uninstall. Rotating WordPress salts before retention expiry makes encrypted backups unrecoverable; plan any salt rotation with the retention window in mind.
+No external service is used by Free 0.1.26. Scan reports store hashes, technical findings, and object IDs in site-owned database tables; raw post content and raw image bytes are not stored in reports. New image rollback backups are encrypted at rest using a key derived from the site's WordPress salts, and web-server deny files remain defense in depth where supported. Backups and plugin data are preserved unconditionally on uninstall. Rotating WordPress salts before retention expiry makes encrypted backups unrecoverable; plan any salt rotation with the retention window in mind.
 
 == Installation ==
 
@@ -51,6 +51,9 @@ No external service is used by Free 0.1.25. Scan reports store hashes, technical
 The plugin detects known technical markers; absence of a marker does not establish authorship. It does not perform visible watermark removal or generative image inpainting. PRO capabilities are distributed as a separate add-on and are not required by Free.
 
 == Changelog ==
+
+= 0.1.26 =
+* The admin header now shows the same logo as the plugin website.
 
 = 0.1.25 =
 * Scan, clean, and undo the text of posts and pages built with Elementor.

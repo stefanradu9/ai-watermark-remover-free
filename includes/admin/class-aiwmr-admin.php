@@ -107,8 +107,10 @@ final class Admin {
 					<div class="aiwmr-plugin-shell__nav-inner">
 						<a class="aiwmr-brand" href="#aiwmr-batch-panel" aria-label="<?php echo esc_attr__( 'AI Watermark Remover scan', 'ai-watermark-remover' ); ?>">
 							<span class="aiwmr-brand__mark" aria-hidden="true">
-								<svg viewBox="0 0 48 48" focusable="false">
-									<path d="M10 31.5 18 14h18.5l-4 8.5H23.2l-2.4 5.2h16l-4 8.3H14.5Z"></path>
+								<svg viewBox="0 0 24 24" focusable="false">
+									<rect x="3" y="4" width="18" height="16" rx="3"></rect>
+									<path d="M7.5 15.5c1.5-2 3-3 4.5-3s3 1 4.5 3"></path>
+									<path d="M8.5 9.5h7"></path>
 								</svg>
 							</span>
 							<strong class="aiwmr-brand__title"><?php echo esc_html__( 'AI Watermark Remover', 'ai-watermark-remover' ); ?></strong>

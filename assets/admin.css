@@ -88,12 +88,13 @@
 
 .aiwmr-brand__mark svg {
     display: block;
+    fill: none;
     height: 46px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
     width: 60px;
-}
-
-.aiwmr-brand__mark path {
-    fill: currentColor;
 }
 
 .aiwmr-brand__title {

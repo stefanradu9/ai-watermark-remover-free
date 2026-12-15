@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Watermark Remover
  * Description: Inspect and clean verified AI-provenance markers from WordPress posts and common image attachments.
- * Version: 0.1.25
+ * Version: 0.1.26
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Author: Stefan Radu
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIWMR_VERSION', '0.1.25' );
+define( 'AIWMR_VERSION', '0.1.26' );
 define( 'AIWMR_FILE', __FILE__ );
 define( 'AIWMR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIWMR_URL', plugin_dir_url( __FILE__ ) );
