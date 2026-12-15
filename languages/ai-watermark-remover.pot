@@ -1,0 +1,842 @@
+# Copyright (C) 2026 Stefan Radu
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Watermark Remover 0.1.25\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-watermark-remover\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T13:04:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: ai-watermark-remover\n"
+
+#. Plugin Name of the plugin
+#: ai-watermark-remover.php
+#: includes/admin/class-aiwmr-admin.php:34
+#: includes/admin/class-aiwmr-admin.php:114
+#: includes/admin/class-aiwmr-context-ui.php:64
+#: includes/admin/class-aiwmr-context-ui.php:86
+msgid "AI Watermark Remover"
+msgstr ""
+
+#. Description of the plugin
+#: ai-watermark-remover.php
+msgid "Inspect and clean verified AI-provenance markers from WordPress posts and common image attachments."
+msgstr ""
+
+#. Author of the plugin
+#: ai-watermark-remover.php
+msgid "Stefan Radu"
+msgstr ""
+
+#. translators: 1: items checked, 2: items in total, 3: content type such as "Posts and pages".
+#: includes/admin/class-aiwmr-admin.php:59
+msgid "Scanning %3$s: %1$d of %2$d checked."
+msgstr ""
+
+#. translators: 1: items checked, 2: items in total, 3: content type such as "Posts and pages".
+#: includes/admin/class-aiwmr-admin.php:61
+msgid "Unfinished scan of %3$s: %1$d of %2$d checked. Scan all continues it."
+msgstr ""
+
+#. translators: 1: items checked, 3: content type such as "Posts and pages".
+#: includes/admin/class-aiwmr-admin.php:63
+msgid "Scan of %3$s complete: %1$d checked."
+msgstr ""
+
+#. translators: %1$d: number of items.
+#: includes/admin/class-aiwmr-admin.php:65
+msgid "Could not be read: %1$d."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:66
+msgid "Not scanned yet. Scan all checks every item of this type."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:67
+msgid "Stopping after the current group of 10…"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:68
+msgid "The scan stopped because of an error. Scan all retries from where it stopped."
+msgstr ""
+
+#. translators: %1$d: number of items.
+#: includes/admin/class-aiwmr-admin.php:70
+msgid "Hidden watermarks found (%1$d)"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:71
+msgid "Only the first 200 items are listed."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:72
+#: includes/admin/class-aiwmr-context-ui.php:125
+msgid "Nothing to clean."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:73
+#: includes/admin/class-aiwmr-context-ui.php:126
+msgid "Hidden watermark found. Use Clean and back up to remove it."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:74
+#: includes/admin/class-aiwmr-context-ui.php:127
+msgid "AI metadata found. Use Clean and back up to remove it."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:75
+#: includes/admin/class-aiwmr-context-ui.php:128
+msgid "Some files of this image could not be read."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:76
+#: includes/admin/class-aiwmr-context-ui.php:129
+#: includes/admin/class-aiwmr-context-ui.php:164
+msgid "Cleaned."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:77
+msgid "Cleaned. The original is kept for 30 days: use Rollback to bring it back."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:78
+#: includes/admin/class-aiwmr-context-ui.php:130
+msgid "Original restored."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:79
+#: includes/admin/class-aiwmr-context-ui.php:131
+msgid "A clean is already running. Try again in a moment."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:80
+msgid "Some metadata is still there. The mode Remove removable metadata removes more."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:81
+msgid "Some metadata is still there."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:82
+#: includes/admin/class-aiwmr-admin.php:198
+#: includes/admin/class-aiwmr-context-ui.php:123
+#: includes/admin/class-aiwmr-context-ui.php:162
+msgid "Clean and back up"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:83
+#: includes/admin/class-aiwmr-context-ui.php:124
+#: includes/admin/class-aiwmr-context-ui.php:162
+msgid "Undo"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:84
+#: includes/admin/class-aiwmr-context-ui.php:132
+msgid "The action failed. Try again."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:85
+msgid "No matches."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:86
+msgid "No operations can be rolled back."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:87
+msgid "Choose a post, page, or image first."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:88
+msgid "Choose an operation to roll back first."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:108
+msgid "AI Watermark Remover scan"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:120
+msgid "AI Watermark Remover sections"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:123
+#: includes/admin/class-aiwmr-admin.php:152
+msgid "Batch scan"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:128
+#: includes/admin/class-aiwmr-admin.php:197
+#: includes/admin/class-aiwmr-context-ui.php:161
+msgid "Scan"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:132
+#: includes/admin/class-aiwmr-admin.php:216
+msgid "Rollback"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:143
+msgid "Scan and clean"
+msgstr ""
+
+#. translators: %s is the installed Free plugin version.
+#: includes/admin/class-aiwmr-admin.php:144
+msgid "Free %s checks technical provenance metadata and invisible Unicode carriers. It does not prove authorship and does not remove visible watermarks."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:153
+msgid "Check every post and page, or every JPEG, PNG, and WebP image. Nothing is changed; you clean the items you choose, one at a time. A stopped scan continues where it left off."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:158
+msgid "Content to scan"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:159
+msgid "Posts and pages"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:159
+msgid "JPEG, PNG, WebP images"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:163
+msgid "Scan all"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:164
+msgid "Stop"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:174
+msgid "Scan one object"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:175
+msgid "Check one post, page, or supported image before taking action."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:180
+msgid "Type"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:181
+msgid "Post"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:181
+msgid "Page"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:181
+msgid "Image"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:184
+msgid "Item"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:185
+#: includes/admin/class-aiwmr-admin.php:212
+msgid "Search by title or ID"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:191
+msgid "Mode"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:194
+msgid "The removable-metadata mode uses format-specific allowlists and preserves required image structure; it is not a literal blanket byte strip."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:205
+msgid "Rollback an operation"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:206
+msgid "Restore an earlier clean from its 30-day backup."
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:211
+msgid "Operation"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:221
+msgid "Result"
+msgstr ""
+
+#: includes/admin/class-aiwmr-admin.php:225
+msgid "Technical details"
+msgstr ""
+
+#: includes/admin/class-aiwmr-context-ui.php:133
+msgid "Save your changes first."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:49
+msgid "Unsupported metadata cleaning mode."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:53
+msgid "The image container is malformed or incomplete."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:62
+msgid "This image format is not supported by the local cleaner."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:70
+msgid "Metadata cleaning would produce an invalid image container."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:94
+msgid "The JPEG signature is invalid."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:112
+msgid "The JPEG has too many segments to clean safely."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:115
+#: includes/cleaners/class-aiwmr-image-cleaner.php:127
+msgid "The JPEG marker stream is malformed."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:142
+msgid "The JPEG segment length is truncated."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:146
+msgid "The JPEG segment length is invalid."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:166
+msgid "The JPEG stream ends without a scan or EOI marker."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:169
+msgid "The JPEG stream ends without an EOI marker."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:239
+msgid "The PNG signature is invalid."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:253
+msgid "The PNG has too many chunks to clean safely."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:258
+msgid "The PNG chunk length is invalid."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:264
+msgid "A PNG chunk failed its CRC check."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:268
+msgid "The PNG stream does not start with a valid IHDR chunk."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:285
+msgid "The PNG stream contains unknown data after IEND."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:292
+msgid "The PNG stream has no valid IEND chunk."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:334
+msgid "The WebP RIFF signature is invalid."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:337
+msgid "The WebP RIFF declared size does not match the file."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:346
+msgid "The WebP chunk header is truncated."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:349
+msgid "The WebP has too many chunks to clean safely."
+msgstr ""
+
+#: includes/cleaners/class-aiwmr-image-cleaner.php:354
+msgid "The WebP chunk length is invalid."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:34
+msgid "Backup ownership could not be verified; the file was preserved."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:162
+#: includes/repositories/class-aiwmr-repository-retention.php:185
+#: includes/services/class-aiwmr-status-service.php:46
+#: includes/validators/class-aiwmr-validator.php:29
+msgid "The requested object is invalid."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:168
+msgid "The persisted scan result could not be read."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:191
+#: includes/repositories/class-aiwmr-repository-retention.php:207
+msgid "The persisted operations could not be read."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:228
+msgid "The batch results could not be read."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:243
+msgid "The requested actor is invalid."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:249
+msgid "The persisted batch runs could not be read."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository-retention.php:302
+msgid "Manual result retention could not read the stored reports."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository.php:58
+#: includes/services/class-aiwmr-batch-service.php:84
+msgid "The batch run could not be recorded."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository.php:186
+msgid "The scan result could not be encoded safely."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository.php:205
+#: includes/services/class-aiwmr-image-service-recovery.php:95
+#: includes/services/class-aiwmr-text-service-support.php:95
+msgid "The scan result could not be recorded."
+msgstr ""
+
+#: includes/repositories/class-aiwmr-repository.php:240
+#: includes/services/class-aiwmr-text-service.php:231
+msgid "The clean operation could not be recorded, so no content was changed."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest-batch-routes.php:29
+#: includes/services/class-aiwmr-batch-service.php:80
+msgid "Choose posts or images for a batch scan."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest-batch-routes.php:42
+#: includes/rest/class-aiwmr-rest-batch-routes.php:166
+#: includes/services/class-aiwmr-batch-service.php:104
+msgid "This run does not belong to the Free plugin."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest-batch-routes.php:156
+msgid "A signed-in operator is required for batch run access."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest-batch-routes.php:169
+#: includes/services/class-aiwmr-batch-service.php:296
+msgid "This batch run belongs to another operator."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest-lookup-routes.php:104
+msgid "unknown user"
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest.php:317
+msgid "The object status service is unavailable."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest.php:341
+msgid "The scan history could not be loaded."
+msgstr ""
+
+#: includes/rest/class-aiwmr-rest.php:393
+#: includes/rest/class-aiwmr-rest.php:450
+msgid "The operation was not found."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:35
+#: includes/services/class-aiwmr-backup-service.php:299
+msgid "The WordPress uploads directory is unavailable."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:42
+msgid "The private backup directory could not be created."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:50
+#: includes/services/class-aiwmr-backup-service.php:55
+msgid "The private backup directory deny markers could not be verified."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:84
+msgid "The source file is missing or symlinked."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:96
+msgid "The source file could not be read for backup."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:109
+msgid "The source file could not be backed up."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:116
+msgid "The backup verification failed."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:141
+msgid "The source file size could not be verified before backup."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:164
+msgid "This file is too large for the available PHP memory budget; increase the memory limit or process a smaller file."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:182
+msgid "The rollback backup is missing."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:196
+msgid "The rollback paths are outside the allowed directories."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:208
+msgid "The rollback backup no longer matches its manifest."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:218
+msgid "The file could not be restored atomically."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:245
+msgid "This server has no supported backup encryption provider."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:260
+msgid "This rollback backup predates encrypted backups and was rejected."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:283
+msgid "The rollback backup could not be decrypted with this site key."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:308
+msgid "The backup directory must not be symlinked."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:316
+msgid "The backup directory could not be verified."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:382
+msgid "The backup inventory could not be completed."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:395
+msgid "The backup manifest has no usable path."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:409
+msgid "The backup path is outside the allowed directory."
+msgstr ""
+
+#: includes/services/class-aiwmr-backup-service.php:413
+msgid "The backup file could not be deleted."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-service.php:110
+msgid "The batch run is locked by another worker."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-service.php:132
+msgid "This object failed repeatedly and was recorded as an error."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-service.php:245
+msgid "The batch run changed in another worker; retry this step."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-service.php:293
+msgid "The batch run was not found."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-service.php:337
+#: includes/services/class-aiwmr-batch-service.php:361
+msgid "The permanent object failure could not be recorded; retry this step."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-service.php:442
+msgid "The next batch page could not be read; retry this step."
+msgstr ""
+
+#: includes/services/class-aiwmr-batch-step-support.php:67
+msgid "The batch progress could not be saved; retry this step."
+msgstr ""
+
+#: includes/services/class-aiwmr-elementor-text.php:73
+msgid "The Elementor content of this item could not be read."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-file-resolver.php:69
+msgid "The attachment file is unavailable or unsafe."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-file-resolver.php:87
+msgid "The attachment file is unavailable, unsafe, unreadable, or not a supported image."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-file-resolver.php:95
+msgid "No supported JPEG, PNG, or WebP files were found."
+msgstr ""
+
+#. translators: 1: restored count, 2: total count, 3: failed file name, 4: error message.
+#: includes/services/class-aiwmr-image-operation-guard.php:166
+msgid "Restored %1$d of %2$d files; %3$s failed: %4$s."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-recovery.php:37
+msgid "The clean operation could not be finalized and a file changed before recovery; the files were left untouched."
+msgstr ""
+
+#. translators: %s: comma-separated file names.
+#: includes/services/class-aiwmr-image-service-recovery.php:50
+msgid "The clean operation failed and these backups could not be restored automatically: %s."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-recovery.php:61
+msgid "The clean operation failed and the original files were restored, but the recovery state could not be recorded."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-support.php:31
+msgid "An attachment file size could not be verified."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-support.php:34
+msgid "An attachment file exceeds the configured size limit."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-support.php:42
+msgid "The attachment and its registered sizes exceed the configured total size limit."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-support.php:76
+msgid "This image is too large for the available PHP memory budget; increase the memory limit or process a smaller file."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service-support.php:199
+#: includes/services/class-aiwmr-image-service.php:122
+#: includes/services/class-aiwmr-image-service.php:249
+msgid "An attachment file could not be read."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:203
+msgid "The image changed since inspection."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:215
+#: includes/services/class-aiwmr-text-service.php:177
+msgid "A clean operation is already running for this object."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:225
+#: includes/services/class-aiwmr-image-service.php:230
+msgid "The attachment changed while the clean operation was starting; nothing was changed."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:234
+msgid "The attachment sizes changed while the clean operation was starting; nothing was changed."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:262
+msgid "The image changed while preparing the clean."
+msgstr ""
+
+#. translators: %s: comma-separated file names.
+#: includes/services/class-aiwmr-image-service.php:298
+#: includes/services/class-aiwmr-image-service.php:306
+msgid "A backup could not be created and these temporary backups could not be deleted: %s."
+msgstr ""
+
+#. translators: %s: comma-separated file names.
+#: includes/services/class-aiwmr-image-service.php:331
+msgid "The clean operation was not recorded and these temporary backups could not be deleted: %s."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:333
+msgid "The clean operation could not be recorded, so no files were changed."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:356
+msgid "An attachment file could not be re-read before its atomic update."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:361
+msgid "An attachment file changed while its clean result was being prepared."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:364
+msgid "An attachment file changed while its clean result was being prepared; the original files were restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:368
+msgid "An attachment file could not be updated atomically."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:386
+msgid "The clean result could not be finalized, so the original files were restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:391
+msgid "The clean result could not be recorded, so the original files were restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:413
+msgid "The image rollback operation was not found."
+msgstr ""
+
+#. translators: %s: comma-separated file names.
+#: includes/services/class-aiwmr-image-service.php:427
+msgid "These files changed after cleaning: %s. Pass force to roll back anyway."
+msgstr ""
+
+#: includes/services/class-aiwmr-image-service.php:451
+msgid "The files were restored, but the rollback state could not be recorded."
+msgstr ""
+
+#: includes/services/class-aiwmr-object-lookup.php:80
+msgid "(no title)"
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:38
+msgid "The clean result could not be finalized and the post changed before recovery; it was left untouched."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:61
+msgid "The clean result could not be finalized, so the original post was restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:61
+msgid "The clean result could not be finalized. The original post was restored, but the recovery state could not be recorded."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:64
+msgid "The clean result could not be finalized or automatically reverted; use the operation revision to recover it."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:64
+msgid "The clean result could not be finalized and its recovery state could not be recorded; use the operation revision to recover it."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:119
+msgid "The clean result could not be recorded and the original post could not be verified as restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service-support.php:130
+msgid "The clean result could not be recorded, so the original post was restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:142
+msgid "The supported text object was not found."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:147
+msgid "The post changed since inspection."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:189
+#: includes/services/class-aiwmr-text-service.php:193
+msgid "The post changed while the clean operation was starting; nothing was changed."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:199
+#: includes/services/class-aiwmr-text-service.php:207
+msgid "A rollback revision could not be created."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:211
+#: includes/services/class-aiwmr-text-service.php:323
+msgid "The rollback revision does not match the original content; nothing was changed."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:214
+msgid "The Elementor content could not be backed up, so nothing was changed."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:235
+msgid "The Elementor content could not be updated, so the original was kept."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:256
+msgid "The post was not changed, but the operation failure could not be recorded."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:303
+msgid "The rollback operation was not found."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:307
+msgid "The rollback operation does not belong to this post type."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:311
+msgid "The rollback revision does not belong to this post."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:314
+msgid "The clean operation was not finalized and cannot be rolled back automatically."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:319
+msgid "The content changed after cleaning; pass force to roll back anyway."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:327
+msgid "The post revision could not be restored."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:331
+msgid "The post revision was restored but the original content could not be verified."
+msgstr ""
+
+#: includes/services/class-aiwmr-text-service.php:342
+msgid "The post was restored, but the rollback state could not be recorded."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:33
+msgid "The requested object was not found."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:36
+msgid "Trashed and auto-draft objects are not supported."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:40
+msgid "Only JPEG, PNG, and WebP attachments are supported in Free."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:43
+msgid "The object type does not match the requested post."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:57
+msgid "Choose AI-only or removable metadata."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:66
+#: includes/validators/class-aiwmr-validator.php:82
+msgid "Administrator permission is required."
+msgstr ""
+
+#: includes/validators/class-aiwmr-validator.php:89
+msgid "You do not have permission to access this object."
+msgstr ""
