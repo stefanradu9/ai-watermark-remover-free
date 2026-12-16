@@ -77,11 +77,11 @@ final class BatchService {
 	public function start( $kind, $actor_id ) {
 		$kind = sanitize_key( $kind );
 		if ( ! self::is_free_kind( $kind ) ) {
-			return new \WP_Error( 'aiwmr_invalid_batch', __( 'Choose posts or images for a batch scan.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aiwmr_invalid_batch', __( 'Choose posts or images for a batch scan.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 		}
 		$run_id = $this->repository->create_run( $kind, $actor_id );
 		if ( is_wp_error( $run_id ) || 0 === absint( $run_id ) ) {
-			return is_wp_error( $run_id ) ? $run_id : new \WP_Error( 'aiwmr_run_create_failed', __( 'The batch run could not be recorded.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return is_wp_error( $run_id ) ? $run_id : new \WP_Error( 'aiwmr_run_create_failed', __( 'The batch run could not be recorded.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return $this->status( $run_id, absint( $actor_id ) );
 	}
@@ -101,13 +101,13 @@ final class BatchService {
 			return $run;
 		}
 		if ( ! self::is_free_kind( $run['kind'] ) ) {
-			return new \WP_Error( 'aiwmr_invalid_run_kind', __( 'This run does not belong to the Free plugin.', 'ai-watermark-remover' ), array( 'status' => 403 ) );
+			return new \WP_Error( 'aiwmr_invalid_run_kind', __( 'This run does not belong to the Free plugin.', 'wta-ai-watermark-remover' ), array( 'status' => 403 ) );
 		}
 		if ( 'complete' === $run['status'] ) {
 			return $this->status( $run_id, $actor_id );
 		}
 		if ( ! $this->repository->claim_run( $run_id, $actor_id ) ) {
-			return new \WP_Error( 'aiwmr_run_locked', __( 'The batch run is locked by another worker.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_run_locked', __( 'The batch run is locked by another worker.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		$expected = array(
 			'id'        => absint( $run_id ),
@@ -129,7 +129,7 @@ final class BatchService {
 			// Recorded before inspection, so a fatal error mid-object still counts as an attempt.
 			$prior  = $this->begin_object_attempt( $run_id, $id );
 			$result = $prior >= self::MAX_OBJECT_ATTEMPTS
-				? new \WP_Error( 'aiwmr_object_attempts_exhausted', __( 'This object failed repeatedly and was recorded as an error.', 'ai-watermark-remover' ), array( 'status' => 500 ) )
+				? new \WP_Error( 'aiwmr_object_attempts_exhausted', __( 'This object failed repeatedly and was recorded as an error.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) )
 				: ( 'posts' === $run['kind'] ? $this->text->inspect( $id, $run_id ) : $this->image->inspect( $id, $run_id ) );
 			if ( is_wp_error( $result ) ) {
 				$exhausted = $prior + 1 >= self::MAX_OBJECT_ATTEMPTS;
@@ -242,7 +242,7 @@ final class BatchService {
 	private function state_conflict_error() {
 		return new \WP_Error(
 			'aiwmr_run_state_conflict',
-			__( 'The batch run changed in another worker; retry this step.', 'ai-watermark-remover' ),
+			__( 'The batch run changed in another worker; retry this step.', 'wta-ai-watermark-remover' ),
 			array(
 				'status'    => 409,
 				'retryable' => true,
@@ -290,10 +290,10 @@ final class BatchService {
 			return $run;
 		}
 		if ( ! is_array( $run ) ) {
-			return new \WP_Error( 'aiwmr_run_missing', __( 'The batch run was not found.', 'ai-watermark-remover' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'aiwmr_run_missing', __( 'The batch run was not found.', 'wta-ai-watermark-remover' ), array( 'status' => 404 ) );
 		}
 		if ( 0 < $actor_id && ( ! array_key_exists( 'created_by', $run ) || absint( $run['created_by'] ) !== $actor_id ) ) {
-			return new \WP_Error( 'aiwmr_run_forbidden', __( 'This batch run belongs to another operator.', 'ai-watermark-remover' ), array( 'status' => 403 ) );
+			return new \WP_Error( 'aiwmr_run_forbidden', __( 'This batch run belongs to another operator.', 'wta-ai-watermark-remover' ), array( 'status' => 403 ) );
 		}
 		return $run;
 	}
@@ -334,7 +334,7 @@ final class BatchService {
 	 */
 	private function persist_object_error( $run_id, $kind, $id, $error ) {
 		if ( ! method_exists( $this->repository, 'save_result' ) ) {
-			return $this->retryable_error( new \WP_Error( 'aiwmr_batch_result_save_failed', __( 'The permanent object failure could not be recorded; retry this step.', 'ai-watermark-remover' ) ) );
+			return $this->retryable_error( new \WP_Error( 'aiwmr_batch_result_save_failed', __( 'The permanent object failure could not be recorded; retry this step.', 'wta-ai-watermark-remover' ) ) );
 		}
 		$report = array(
 			'kind'       => 'images' === $kind ? 'image' : 'text',
@@ -358,7 +358,7 @@ final class BatchService {
 		$object_type = 'images' === $kind ? 'image' : $this->text_object_type( $id );
 		$saved       = $this->repository->save_result( $run_id, $object_type, $id, str_repeat( '0', 64 ), $report, 'error' );
 		if ( is_wp_error( $saved ) || absint( $saved ) <= 0 ) {
-			return $this->retryable_error( new \WP_Error( 'aiwmr_batch_result_save_failed', __( 'The permanent object failure could not be recorded; retry this step.', 'ai-watermark-remover' ) ) );
+			return $this->retryable_error( new \WP_Error( 'aiwmr_batch_result_save_failed', __( 'The permanent object failure could not be recorded; retry this step.', 'wta-ai-watermark-remover' ) ) );
 		}
 		return true;
 	}
@@ -399,18 +399,6 @@ final class BatchService {
 	}
 
 	/**
-	 * Fixed WHERE clause for the objects a run kind covers.
-	 *
-	 * @param string $kind Run kind.
-	 * @return string
-	 */
-	private static function scope_where( $kind ) {
-		return 'posts' === $kind
-			? "post_type IN ('post','page') AND post_status NOT IN ('trash','auto-draft')"
-			: "post_type = 'attachment' AND post_mime_type IN ('image/jpeg','image/png','image/webp')";
-	}
-
-	/**
 	 * Count the objects a run kind covers, for the progress display.
 	 *
 	 * @param string $kind Run kind.
@@ -418,9 +406,11 @@ final class BatchService {
 	 */
 	public function total( $kind ) {
 		global $wpdb;
-		$table = $wpdb->posts;
-		$where = self::scope_where( $kind );
-		return absint( $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE {$where}" ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery -- Core table name and a fixed WHERE clause; no user input.
+		// Keep these literal filters aligned with next_ids().
+		if ( 'posts' === $kind ) {
+			return absint( $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status NOT IN ('trash','auto-draft')" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Live batch progress.
+		}
+		return absint( $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type IN ('image/jpeg','image/png','image/webp')" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Live batch progress.
 	}
 
 	/**
@@ -433,13 +423,18 @@ final class BatchService {
 	 */
 	private function next_ids( $kind, $cursor, $limit ) {
 		global $wpdb;
-		$table = $wpdb->posts;
-		$where = self::scope_where( $kind );
-		$sql   = $wpdb->prepare( "SELECT ID FROM {$table} WHERE ID > %d AND {$where} ORDER BY ID ASC LIMIT %d", $cursor, $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Core table name and a fixed WHERE clause, not user input.
-		$ids   = $wpdb->get_col( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared -- Prepared above; batch cursor state must be read fresh.
+		if ( 'posts' === $kind ) {
+			$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Read the current page without caching.
+				$wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE ID > %d AND post_type IN ('post','page') AND post_status NOT IN ('trash','auto-draft') ORDER BY ID ASC LIMIT %d", $cursor, $limit )
+			);
+		} else {
+			$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Read the current page without caching.
+				$wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE ID > %d AND post_type = 'attachment' AND post_mime_type IN ('image/jpeg','image/png','image/webp') ORDER BY ID ASC LIMIT %d", $cursor, $limit )
+			);
+		}
 		return false === $ids || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ? new \WP_Error(
 			'aiwmr_batch_query_failed',
-			__( 'The next batch page could not be read; retry this step.', 'ai-watermark-remover' ),
+			__( 'The next batch page could not be read; retry this step.', 'wta-ai-watermark-remover' ),
 			array(
 				'status'    => 500,
 				'retryable' => true,

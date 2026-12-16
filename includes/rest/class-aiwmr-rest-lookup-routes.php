@@ -101,6 +101,6 @@ trait RestLookupRoutes {
 	 */
 	private function operation_actor( $user_id ) {
 		$user = $user_id ? get_userdata( $user_id ) : false;
-		return $user ? (string) $user->display_name : __( 'unknown user', 'ai-watermark-remover' );
+		return $user ? (string) $user->display_name : __( 'unknown user', 'wta-ai-watermark-remover' );
 	}
 }

@@ -66,7 +66,7 @@ final class ImageFileResolver {
 		$base     = ! empty( $uploads['basedir'] ) ? realpath( $uploads['basedir'] ) : false;
 		$original = get_attached_file( $attachment_id );
 		if ( ! $base || ! $original ) {
-			return new \WP_Error( 'aiwmr_attachment_file', __( 'The attachment file is unavailable or unsafe.', 'ai-watermark-remover' ) );
+			return new \WP_Error( 'aiwmr_attachment_file', __( 'The attachment file is unavailable or unsafe.', 'wta-ai-watermark-remover' ) );
 		}
 		$paths = array( $original => wp_basename( $original ) );
 		$meta  = wp_get_attachment_metadata( $attachment_id );
@@ -84,7 +84,7 @@ final class ImageFileResolver {
 			$issue = $this->resolve_candidate( $path, $name, $base );
 			if ( is_wp_error( $issue ) ) {
 				if ( $path === $original ) {
-					return new \WP_Error( 'aiwmr_attachment_file', __( 'The attachment file is unavailable, unsafe, unreadable, or not a supported image.', 'ai-watermark-remover' ), array( 'issues' => array( $issue->get_error_data() ) ) );
+					return new \WP_Error( 'aiwmr_attachment_file', __( 'The attachment file is unavailable, unsafe, unreadable, or not a supported image.', 'wta-ai-watermark-remover' ), array( 'issues' => array( $issue->get_error_data() ) ) );
 				}
 				$issues[] = $issue->get_error_data();
 				continue;
@@ -92,7 +92,7 @@ final class ImageFileResolver {
 			$files[] = $issue;
 		}
 		if ( empty( $files ) ) {
-			return new \WP_Error( 'aiwmr_no_supported_files', __( 'No supported JPEG, PNG, or WebP files were found.', 'ai-watermark-remover' ), array( 'issues' => $issues ) );
+			return new \WP_Error( 'aiwmr_no_supported_files', __( 'No supported JPEG, PNG, or WebP files were found.', 'wta-ai-watermark-remover' ), array( 'issues' => $issues ) );
 		}
 		return array(
 			'files'  => $files,

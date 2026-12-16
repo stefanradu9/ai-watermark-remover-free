@@ -55,7 +55,7 @@ final class Repository {
 		);
 		$run_id   = absint( $wpdb->insert_id );
 		if ( false === $inserted || 0 === $run_id ) {
-			return new \WP_Error( 'aiwmr_run_create_failed', __( 'The batch run could not be recorded.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_run_create_failed', __( 'The batch run could not be recorded.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return $run_id;
 	}
@@ -183,7 +183,7 @@ final class Repository {
 		$table   = $wpdb->prefix . 'aiwmr_results';
 		$encoded = wp_json_encode( is_array( $report ) ? $report : array() );
 		if ( false === $encoded ) {
-			return new \WP_Error( 'aiwmr_result_encode_failed', __( 'The scan result could not be encoded safely.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_result_encode_failed', __( 'The scan result could not be encoded safely.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery -- Plugin-owned table, intentionally uncached inserts.
 		$inserted = $wpdb->insert(
@@ -202,7 +202,7 @@ final class Repository {
 
 		$result_id = absint( $wpdb->insert_id );
 		if ( false === $inserted || 0 === $result_id ) {
-			return new \WP_Error( 'aiwmr_result_save_failed', __( 'The scan result could not be recorded.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_result_save_failed', __( 'The scan result could not be recorded.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return $result_id;
 	}
@@ -237,7 +237,7 @@ final class Repository {
 
 		$operation_id = absint( $wpdb->insert_id );
 		if ( false === $inserted || 0 === $operation_id ) {
-			return new \WP_Error( 'aiwmr_operation_create_failed', __( 'The clean operation could not be recorded, so no content was changed.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_operation_create_failed', __( 'The clean operation could not be recorded, so no content was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 
 		return $operation_id;

@@ -77,7 +77,7 @@ final class ObjectLookup {
 	 */
 	public static function title( $id ) {
 		$title = wp_strip_all_tags( (string) get_the_title( absint( $id ) ) );
-		return '' !== trim( $title ) ? $title : __( '(no title)', 'ai-watermark-remover' );
+		return '' !== trim( $title ) ? $title : __( '(no title)', 'wta-ai-watermark-remover' );
 	}
 
 	/**

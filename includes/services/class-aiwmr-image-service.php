@@ -119,7 +119,7 @@ final class ImageService {
 			}
 			$bytes = file_get_contents( $file['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Local uploads file; an HTTP fetch helper would add no safety for local reads.
 			if ( false === $bytes ) {
-				return new \WP_Error( 'aiwmr_read_failed', __( 'An attachment file could not be read.', 'ai-watermark-remover' ) );
+				return new \WP_Error( 'aiwmr_read_failed', __( 'An attachment file could not be read.', 'wta-ai-watermark-remover' ) );
 			}
 			$report              = $this->scanner->inspect( $bytes, $file['name'] );
 			$report['size_name'] = $file['name'];
@@ -200,7 +200,7 @@ final class ImageService {
 			return $snapshot;
 		}
 		if ( null !== $expected_hash && $expected_hash !== $snapshot['inspection_hash'] ) {
-			return new \WP_Error( 'aiwmr_clean_conflict', __( 'The image changed since inspection.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_clean_conflict', __( 'The image changed since inspection.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		$input_hash = $snapshot['input_hash'];
 
@@ -212,7 +212,7 @@ final class ImageService {
 		$lock_key   = 'aiwmr_clean_lock_' . md5( 'image|' . $attachment_id . '|' . $input_hash );
 		$lock_token = $this->guard->acquire_clean_lock( $lock_key, self::CLEAN_LOCK_TTL );
 		if ( ! $lock_token ) {
-			return new \WP_Error( 'aiwmr_clean_busy', __( 'A clean operation is already running for this object.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_clean_busy', __( 'A clean operation is already running for this object.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		try {
 			$existing = $this->guard->find_in_flight( $attachment_id, $input_hash );
@@ -222,16 +222,16 @@ final class ImageService {
 
 			$current_resolved = $this->file_resolver->resolve_attachment_files( $attachment_id );
 			if ( is_wp_error( $current_resolved ) ) {
-				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The attachment changed while the clean operation was starting; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The attachment changed while the clean operation was starting; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 			$current_files    = $current_resolved['files'];
 			$current_snapshot = ImageServiceSupport::snapshot_files( $current_files );
 			if ( is_wp_error( $current_snapshot ) || $current_snapshot['input_hash'] !== $input_hash || count( $current_files ) !== count( $files ) || wp_json_encode( $current_resolved['issues'] ) !== wp_json_encode( $issues ) ) {
-				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The attachment changed while the clean operation was starting; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The attachment changed while the clean operation was starting; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 			foreach ( $files as $index => $file ) {
 				if ( empty( $current_files[ $index ]['path'] ) || $current_files[ $index ]['path'] !== $file['path'] ) {
-					return new \WP_Error( 'aiwmr_clean_conflict', __( 'The attachment sizes changed while the clean operation was starting; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+					return new \WP_Error( 'aiwmr_clean_conflict', __( 'The attachment sizes changed while the clean operation was starting; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 				}
 			}
 			$files         = $current_files;
@@ -246,7 +246,7 @@ final class ImageService {
 				}
 				$bytes = file_get_contents( $file['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Local uploads file; an HTTP fetch helper would add no safety for local reads.
 				if ( false === $bytes ) {
-					return new \WP_Error( 'aiwmr_read_failed', __( 'An attachment file could not be read.', 'ai-watermark-remover' ) );
+					return new \WP_Error( 'aiwmr_read_failed', __( 'An attachment file could not be read.', 'wta-ai-watermark-remover' ) );
 				}
 				$result = $this->cleaner->clean( $bytes, $file['name'], $mode );
 				if ( is_wp_error( $result ) ) {
@@ -259,7 +259,7 @@ final class ImageService {
 			}
 
 			if ( implode( '', array_column( $results, 'before_hash' ) ) !== $before_hashes ) {
-				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The image changed while preparing the clean.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The image changed while preparing the clean.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 
 			$changed_any = false;
@@ -295,7 +295,7 @@ final class ImageService {
 				if ( is_wp_error( $limits ) ) {
 					$cleanup_failed = $this->file_resolver->delete_manifest_list( $manifest );
 					if ( ! empty( $cleanup_failed ) ) {
-						return new \WP_Error( 'aiwmr_backup_cleanup_failed', sprintf( /* translators: %s: comma-separated file names. */ __( 'A backup could not be created and these temporary backups could not be deleted: %s.', 'ai-watermark-remover' ), implode( ', ', $cleanup_failed ) ), array( 'status' => 500 ) );
+						return new \WP_Error( 'aiwmr_backup_cleanup_failed', sprintf( /* translators: %s: comma-separated file names. */ __( 'A backup could not be created and these temporary backups could not be deleted: %s.', 'wta-ai-watermark-remover' ), implode( ', ', $cleanup_failed ) ), array( 'status' => 500 ) );
 					}
 					return $limits;
 				}
@@ -303,7 +303,7 @@ final class ImageService {
 				if ( is_wp_error( $backup ) ) {
 					$cleanup_failed = $this->file_resolver->delete_manifest_list( $manifest );
 					if ( ! empty( $cleanup_failed ) ) {
-						return new \WP_Error( 'aiwmr_backup_cleanup_failed', sprintf( /* translators: %s: comma-separated file names. */ __( 'A backup could not be created and these temporary backups could not be deleted: %s.', 'ai-watermark-remover' ), implode( ', ', $cleanup_failed ) ), array( 'status' => 500 ) );
+						return new \WP_Error( 'aiwmr_backup_cleanup_failed', sprintf( /* translators: %s: comma-separated file names. */ __( 'A backup could not be created and these temporary backups could not be deleted: %s.', 'wta-ai-watermark-remover' ), implode( ', ', $cleanup_failed ) ), array( 'status' => 500 ) );
 					}
 					return $backup;
 				}
@@ -328,9 +328,9 @@ final class ImageService {
 			if ( is_wp_error( $operation_id ) || 0 === absint( $operation_id ) ) {
 				$cleanup_failed = $this->file_resolver->delete_manifest_list( $manifest );
 				if ( ! empty( $cleanup_failed ) ) {
-					return new \WP_Error( 'aiwmr_operation_create_cleanup_failed', sprintf( /* translators: %s: comma-separated file names. */ __( 'The clean operation was not recorded and these temporary backups could not be deleted: %s.', 'ai-watermark-remover' ), implode( ', ', $cleanup_failed ) ), array( 'status' => 500 ) );
+					return new \WP_Error( 'aiwmr_operation_create_cleanup_failed', sprintf( /* translators: %s: comma-separated file names. */ __( 'The clean operation was not recorded and these temporary backups could not be deleted: %s.', 'wta-ai-watermark-remover' ), implode( ', ', $cleanup_failed ) ), array( 'status' => 500 ) );
 				}
-				return is_wp_error( $operation_id ) ? $operation_id : new \WP_Error( 'aiwmr_operation_create_failed', __( 'The clean operation could not be recorded, so no files were changed.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+				return is_wp_error( $operation_id ) ? $operation_id : new \WP_Error( 'aiwmr_operation_create_failed', __( 'The clean operation could not be recorded, so no files were changed.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 			}
 
 			$reports = array();
@@ -353,19 +353,19 @@ final class ImageService {
 				}
 				$bytes = file_get_contents( $result['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Local uploads file; an HTTP fetch helper would add no safety for local reads.
 				if ( false === $bytes ) {
-					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_read_failed', __( 'An attachment file could not be re-read before its atomic update.', 'ai-watermark-remover' ), 500 );
+					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_read_failed', __( 'An attachment file could not be re-read before its atomic update.', 'wta-ai-watermark-remover' ), 500 );
 				}
 				$fresh = $this->cleaner->clean( $bytes, $result['size_name'], $mode );
 				unset( $bytes );
 				if ( is_wp_error( $fresh ) ) {
-					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_revalidation_failed', __( 'An attachment file changed while its clean result was being prepared.', 'ai-watermark-remover' ), 409 );
+					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_revalidation_failed', __( 'An attachment file changed while its clean result was being prepared.', 'wta-ai-watermark-remover' ), 409 );
 				}
 				if ( $fresh['before_hash'] !== $result['before_hash'] || $fresh['after_hash'] !== $result['after_hash'] ) {
-					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_clean_conflict', __( 'An attachment file changed while its clean result was being prepared; the original files were restored.', 'ai-watermark-remover' ), 409 );
+					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_clean_conflict', __( 'An attachment file changed while its clean result was being prepared; the original files were restored.', 'wta-ai-watermark-remover' ), 409 );
 				}
 				if ( ! $this->file_resolver->atomic_write( $result['path'], $fresh['bytes'] ) ) {
 					unset( $fresh['bytes'] );
-					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_write_failed', __( 'An attachment file could not be updated atomically.', 'ai-watermark-remover' ), 500 );
+					return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_write_failed', __( 'An attachment file could not be updated atomically.', 'wta-ai-watermark-remover' ), 500 );
 				}
 				$result['before'] = $fresh['before'];
 				$result['after']  = $fresh['after'];
@@ -383,12 +383,12 @@ final class ImageService {
 				)
 			);
 			if ( ! $completed ) {
-				return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_completion_failed_reverted', __( 'The clean result could not be finalized, so the original files were restored.', 'ai-watermark-remover' ), 500 );
+				return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_completion_failed_reverted', __( 'The clean result could not be finalized, so the original files were restored.', 'wta-ai-watermark-remover' ), 500 );
 			}
 			$persist_status = 'supported' === $aggregate['status'] ? ( $aggregate['changed'] ? 'cleaned' : 'clean' ) : $aggregate['status'];
 			$stored         = $this->persist_result( 0, 'image', $attachment_id, $aggregate['input_hash'], $aggregate, $persist_status );
 			if ( is_wp_error( $stored ) ) {
-				return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_result_save_failed', __( 'The clean result could not be recorded, so the original files were restored.', 'ai-watermark-remover' ), 500 );
+				return $this->recover_after_write_failure( $operation_id, $manifest, 'aiwmr_result_save_failed', __( 'The clean result could not be recorded, so the original files were restored.', 'wta-ai-watermark-remover' ), 500 );
 			}
 			update_post_meta( $attachment_id, '_aiwmr_latest_hash', $aggregate['input_hash'] );
 			update_post_meta( $attachment_id, '_aiwmr_latest_findings', absint( $aggregate['finding_count'] ) );
@@ -410,7 +410,7 @@ final class ImageService {
 		$operation = $this->repository->get_operation( $operation_id );
 		$manifest  = $operation ? json_decode( (string) $operation['backup_manifest'], true ) : array();
 		if ( ! $operation || 'image' !== $operation['object_type'] || ! is_array( $manifest ) || empty( $manifest ) ) {
-			return new \WP_Error( 'aiwmr_operation_missing', __( 'The image rollback operation was not found.', 'ai-watermark-remover' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'aiwmr_operation_missing', __( 'The image rollback operation was not found.', 'wta-ai-watermark-remover' ), array( 'status' => 404 ) );
 		}
 		if ( ! $force ) {
 			$mismatched = array();
@@ -424,7 +424,7 @@ final class ImageService {
 				}
 			}
 			if ( ! empty( $mismatched ) ) {
-				return new \WP_Error( 'aiwmr_rollback_conflict', sprintf( /* translators: %s: comma-separated file names. */ __( 'These files changed after cleaning: %s. Pass force to roll back anyway.', 'ai-watermark-remover' ), implode( ', ', $mismatched ) ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_rollback_conflict', sprintf( /* translators: %s: comma-separated file names. */ __( 'These files changed after cleaning: %s. Pass force to roll back anyway.', 'wta-ai-watermark-remover' ), implode( ', ', $mismatched ) ), array( 'status' => 409 ) );
 			}
 		}
 
@@ -448,7 +448,7 @@ final class ImageService {
 		) ) {
 			return new \WP_Error(
 				'aiwmr_rollback_state_failed',
-				__( 'The files were restored, but the rollback state could not be recorded.', 'ai-watermark-remover' ),
+				__( 'The files were restored, but the rollback state could not be recorded.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'       => 500,
 					'operation_id' => absint( $operation_id ),

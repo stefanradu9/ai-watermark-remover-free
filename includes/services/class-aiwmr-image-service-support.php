@@ -28,10 +28,10 @@ final class ImageServiceSupport {
 			$path = is_array( $file ) && isset( $file['path'] ) ? (string) $file['path'] : '';
 			$size = '' === $path ? false : filesize( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Bounded local uploads file; metadata is checked before hashing or reading.
 			if ( false === $size || $size < 0 ) {
-				return new \WP_Error( 'aiwmr_image_size_unavailable', __( 'An attachment file size could not be verified.', 'ai-watermark-remover' ) );
+				return new \WP_Error( 'aiwmr_image_size_unavailable', __( 'An attachment file size could not be verified.', 'wta-ai-watermark-remover' ) );
 			}
 			if ( $size > $max_file_bytes ) {
-				return new \WP_Error( 'aiwmr_image_file_too_large', __( 'An attachment file exceeds the configured size limit.', 'ai-watermark-remover' ), array( 'status' => 413 ) );
+				return new \WP_Error( 'aiwmr_image_file_too_large', __( 'An attachment file exceeds the configured size limit.', 'wta-ai-watermark-remover' ), array( 'status' => 413 ) );
 			}
 			$memory = self::validate_memory_budget( $size );
 			if ( is_wp_error( $memory ) ) {
@@ -39,7 +39,7 @@ final class ImageServiceSupport {
 			}
 			$total_bytes += $size;
 			if ( $total_bytes > $max_total_bytes ) {
-				return new \WP_Error( 'aiwmr_image_set_too_large', __( 'The attachment and its registered sizes exceed the configured total size limit.', 'ai-watermark-remover' ), array( 'status' => 413 ) );
+				return new \WP_Error( 'aiwmr_image_set_too_large', __( 'The attachment and its registered sizes exceed the configured total size limit.', 'wta-ai-watermark-remover' ), array( 'status' => 413 ) );
 			}
 		}
 
@@ -73,7 +73,7 @@ final class ImageServiceSupport {
 
 		return new \WP_Error(
 			'aiwmr_image_memory_limit',
-			__( 'This image is too large for the available PHP memory budget; increase the memory limit or process a smaller file.', 'ai-watermark-remover' ),
+			__( 'This image is too large for the available PHP memory budget; increase the memory limit or process a smaller file.', 'wta-ai-watermark-remover' ),
 			array(
 				'status'         => 413,
 				'retryable'      => false,
@@ -196,7 +196,7 @@ final class ImageServiceSupport {
 		foreach ( $files as $file ) {
 			$hash = hash_file( 'sha256', $file['path'] );
 			if ( false === $hash ) {
-				return new \WP_Error( 'aiwmr_read_failed', __( 'An attachment file could not be read.', 'ai-watermark-remover' ) );
+				return new \WP_Error( 'aiwmr_read_failed', __( 'An attachment file could not be read.', 'wta-ai-watermark-remover' ) );
 			}
 			$parts[] = $hash;
 		}

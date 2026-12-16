@@ -64,7 +64,7 @@ trait BatchStepSupport {
 		if ( is_wp_error( $saved ) ) {
 			return new \WP_Error(
 				'aiwmr_run_persist_failed',
-				__( 'The batch progress could not be saved; retry this step.', 'ai-watermark-remover' ),
+				__( 'The batch progress could not be saved; retry this step.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'    => 500,
 					'retryable' => true,

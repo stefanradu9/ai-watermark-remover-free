@@ -1,0 +1,15 @@
+:root {
+  --vp-c-brand-1: #ae0043;
+  --vp-c-brand-2: #cd0052;
+  --vp-c-brand-3: #a20041;
+  --vp-c-text-1: #190134;
+  --vp-c-bg-alt: #f5f6fa;
+}
+.dark {
+  --vp-c-brand-1: #ff91bb;
+  --vp-c-brand-2: #ffc2d9;
+  --vp-c-text-1: #f8f4ff;
+  --vp-c-bg-alt: #18161e;
+}
+.vp-doc img { border-radius: 10px; border: 1px solid var(--vp-c-divider); }
+.vp-doc h1 { letter-spacing: -.025em; }

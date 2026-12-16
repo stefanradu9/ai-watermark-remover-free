@@ -26,7 +26,7 @@ trait RestBatchRoutes {
 		if ( BatchService::is_free_kind( sanitize_key( $kind ) ) ) {
 			return true;
 		}
-		return new \WP_Error( 'aiwmr_invalid_batch', __( 'Choose posts or images for a batch scan.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+		return new \WP_Error( 'aiwmr_invalid_batch', __( 'Choose posts or images for a batch scan.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 	}
 
 	/** Validate that a run belongs to Free.
@@ -39,7 +39,7 @@ trait RestBatchRoutes {
 		if ( ! $run || BatchService::is_free_kind( $run['kind'] ) ) {
 			return true;
 		}
-		return new \WP_Error( 'aiwmr_invalid_run_kind', __( 'This run does not belong to the Free plugin.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+		return new \WP_Error( 'aiwmr_invalid_run_kind', __( 'This run does not belong to the Free plugin.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 	}
 
 	/** Start a manual run.
@@ -153,7 +153,7 @@ trait RestBatchRoutes {
 		$actor  = absint( get_current_user_id() );
 		$run_id = absint( $this->request_param( $request, 'run_id' ) );
 		if ( ! $actor || ! $run_id ) {
-			return new \WP_Error( 'aiwmr_run_forbidden', __( 'A signed-in operator is required for batch run access.', 'ai-watermark-remover' ), array( 'status' => 403 ) );
+			return new \WP_Error( 'aiwmr_run_forbidden', __( 'A signed-in operator is required for batch run access.', 'wta-ai-watermark-remover' ), array( 'status' => 403 ) );
 		}
 		$run = $this->repository->get_run( $run_id );
 		if ( is_wp_error( $run ) ) {
@@ -163,10 +163,10 @@ trait RestBatchRoutes {
 			return true;
 		}
 		if ( ! BatchService::is_free_kind( $run['kind'] ?? '' ) ) {
-			return new \WP_Error( 'aiwmr_invalid_run_kind', __( 'This run does not belong to the Free plugin.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aiwmr_invalid_run_kind', __( 'This run does not belong to the Free plugin.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 		}
 		if ( ! array_key_exists( 'created_by', $run ) || absint( $run['created_by'] ) !== $actor ) {
-			return new \WP_Error( 'aiwmr_run_forbidden', __( 'This batch run belongs to another operator.', 'ai-watermark-remover' ), array( 'status' => 403 ) );
+			return new \WP_Error( 'aiwmr_run_forbidden', __( 'This batch run belongs to another operator.', 'wta-ai-watermark-remover' ), array( 'status' => 403 ) );
 		}
 		return true;
 	}

@@ -35,7 +35,7 @@ trait TextServiceSupport {
 			);
 			return new \WP_Error(
 				'aiwmr_completion_recovery_conflict',
-				__( 'The clean result could not be finalized and the post changed before recovery; it was left untouched.', 'ai-watermark-remover' ),
+				__( 'The clean result could not be finalized and the post changed before recovery; it was left untouched.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'          => 409,
 					'operation_id'    => absint( $operation_id ),
@@ -58,10 +58,10 @@ trait TextServiceSupport {
 
 		if ( $verified ) {
 			$code    = $state ? 'aiwmr_completion_failed_reverted' : 'aiwmr_completion_recovery_unrecorded';
-			$message = $state ? __( 'The clean result could not be finalized, so the original post was restored.', 'ai-watermark-remover' ) : __( 'The clean result could not be finalized. The original post was restored, but the recovery state could not be recorded.', 'ai-watermark-remover' );
+			$message = $state ? __( 'The clean result could not be finalized, so the original post was restored.', 'wta-ai-watermark-remover' ) : __( 'The clean result could not be finalized. The original post was restored, but the recovery state could not be recorded.', 'wta-ai-watermark-remover' );
 		} else {
 			$code    = $state ? 'aiwmr_completion_recovery_failed' : 'aiwmr_completion_recovery_unrecorded';
-			$message = $state ? __( 'The clean result could not be finalized or automatically reverted; use the operation revision to recover it.', 'ai-watermark-remover' ) : __( 'The clean result could not be finalized and its recovery state could not be recorded; use the operation revision to recover it.', 'ai-watermark-remover' );
+			$message = $state ? __( 'The clean result could not be finalized or automatically reverted; use the operation revision to recover it.', 'wta-ai-watermark-remover' ) : __( 'The clean result could not be finalized and its recovery state could not be recorded; use the operation revision to recover it.', 'wta-ai-watermark-remover' );
 		}
 
 		return new \WP_Error(
@@ -92,7 +92,7 @@ trait TextServiceSupport {
 		if ( is_wp_error( $result_id ) ) {
 			return $result_id;
 		}
-		return absint( $result_id ) > 0 ? true : new \WP_Error( 'aiwmr_result_save_failed', __( 'The scan result could not be recorded.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+		return absint( $result_id ) > 0 ? true : new \WP_Error( 'aiwmr_result_save_failed', __( 'The scan result could not be recorded.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 	}
 
 	/**
@@ -116,7 +116,7 @@ trait TextServiceSupport {
 		if ( empty( $data['reverted'] ) ) {
 			return new \WP_Error(
 				'aiwmr_result_save_failed_unreverted',
-				__( 'The clean result could not be recorded and the original post could not be verified as restored.', 'ai-watermark-remover' ),
+				__( 'The clean result could not be recorded and the original post could not be verified as restored.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'          => 500,
 					'operation_id'    => absint( $operation_id ),
@@ -127,7 +127,7 @@ trait TextServiceSupport {
 		}
 		return new \WP_Error(
 			'aiwmr_result_save_failed_reverted',
-			__( 'The clean result could not be recorded, so the original post was restored.', 'ai-watermark-remover' ),
+			__( 'The clean result could not be recorded, so the original post was restored.', 'wta-ai-watermark-remover' ),
 			array(
 				'status'          => 500,
 				'operation_id'    => absint( $operation_id ),

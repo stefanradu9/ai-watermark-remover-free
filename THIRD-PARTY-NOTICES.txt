@@ -1,4 +1,4 @@
-AI Watermark Remover Free — third-party notices
+WTA – AI Watermark Remover Free — third-party notices
 
 The Free plugin contains selectively ported deterministic ideas and implementation
 patterns from guillaumemeyer/watermarks-remover, reviewed at upstream commit

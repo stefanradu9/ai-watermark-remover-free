@@ -1,10 +1,10 @@
-=== AI Watermark Remover ===
+=== WTA – AI Watermark Remover ===
 Contributors: stefanradu
 Tags: ai, metadata, privacy, media, content credentials
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.26
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,9 +12,9 @@ Inspect and clean technical AI-provenance metadata from WordPress posts, pages, 
 
 == Description ==
 
-AI Watermark Remover is a local, administrator-only utility. It reports technical indicators such as C2PA/JUMBF-like image metadata and invisible Unicode carrier characters. These indicators are evidence about file or text provenance; they are not proof that content was authored by AI or by a human.
+WTA – AI Watermark Remover is a local, administrator-only utility. It reports technical indicators such as C2PA/JUMBF-like image metadata and invisible Unicode carrier characters. These indicators are evidence about file or text provenance; they are not proof that content was authored by AI or by a human.
 
-Free 0.1.26 includes:
+Free 1.0.0 includes:
 
 * Individual scan and clean for posts and pages, including text built with Elementor.
 * Individual scan and clean for JPEG, PNG, and WebP attachments.
@@ -38,19 +38,27 @@ If a registered image size is missing, unsafe, unreadable, or has a format misma
 
 == Privacy ==
 
-No external service is used by Free 0.1.26. Scan reports store hashes, technical findings, and object IDs in site-owned database tables; raw post content and raw image bytes are not stored in reports. New image rollback backups are encrypted at rest using a key derived from the site's WordPress salts, and web-server deny files remain defense in depth where supported. Backups and plugin data are preserved unconditionally on uninstall. Rotating WordPress salts before retention expiry makes encrypted backups unrecoverable; plan any salt rotation with the retention window in mind.
+No external service is used by Free 1.0.0. Scan reports store hashes, technical findings, and object IDs in site-owned database tables; raw post content and raw image bytes are not stored in reports. New image rollback backups are encrypted at rest using a key derived from the site's WordPress salts, and web-server deny files remain defense in depth where supported. Backups and plugin data are preserved unconditionally on uninstall. Rotating WordPress salts before retention expiry makes encrypted backups unrecoverable; plan any salt rotation with the retention window in mind.
 
 == Installation ==
 
-1. Upload the `ai-watermark-remover` folder to `/wp-content/plugins/`.
-2. Activate **AI Watermark Remover** from Plugins.
-3. Open **Tools > AI Watermark Remover** as an administrator.
+Upgrading from the GitHub edition installed in the ai-watermark-remover folder? Back up the site, deactivate the previous edition, then activate this one on the same site. Keep your WordPress salts unchanged so encrypted backups remain readable. Do not activate both editions together.
+
+1. Upload the `wta-ai-watermark-remover` folder to `/wp-content/plugins/`.
+2. Activate **WTA – AI Watermark Remover** from Plugins.
+3. Open **Tools > WTA – AI Watermark Remover** as an administrator.
 
 == Limitations ==
 
 The plugin detects known technical markers; absence of a marker does not establish authorship. It does not perform visible watermark removal or generative image inpainting. PRO capabilities are distributed as a separate add-on and are not required by Free.
 
 == Changelog ==
+
+= 1.0.0 =
+* Introduce WTA – AI Watermark Remover with a new plugin folder and translation domain. Existing scan history and backups use the same storage.
+
+= 0.1.27 =
+* Load the result display and batch scan controls as separate admin scripts.
 
 = 0.1.26 =
 * The admin header now shows the same logo as the plugin website.

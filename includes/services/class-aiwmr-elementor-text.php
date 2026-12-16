@@ -70,7 +70,7 @@ final class ElementorText {
 				$before
 			);
 			if ( null === $after || null === json_decode( $after ) ) {
-				return new \WP_Error( 'aiwmr_elementor_unreadable', __( 'The Elementor content of this item could not be read.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+				return new \WP_Error( 'aiwmr_elementor_unreadable', __( 'The Elementor content of this item could not be read.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 			}
 		}
 		return array(

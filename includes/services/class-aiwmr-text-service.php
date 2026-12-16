@@ -139,12 +139,12 @@ final class TextService {
 		$allowed_types = is_array( $allowed_types ) ? array_values( array_unique( array_map( 'sanitize_key', $allowed_types ) ) ) : array( 'post', 'page' );
 		$post          = get_post( absint( $post_id ) );
 		if ( ! $post || ! in_array( $post->post_type, $allowed_types, true ) ) {
-			return new \WP_Error( 'aiwmr_not_found', __( 'The supported text object was not found.', 'ai-watermark-remover' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'aiwmr_not_found', __( 'The supported text object was not found.', 'wta-ai-watermark-remover' ), array( 'status' => 404 ) );
 		}
 		$before  = (string) $post->post_content;
 		$cleaned = $this->cleaner->clean( $before );
 		if ( null !== $expected_hash && $expected_hash !== $cleaned['before_hash'] ) {
-			return new \WP_Error( 'aiwmr_clean_conflict', __( 'The post changed since inspection.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_clean_conflict', __( 'The post changed since inspection.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		// Hashes stay those of post_content: PRO compares them with the post it reviewed.
 		$elementor = $this->elementor->clean( $post->ID );
@@ -174,7 +174,7 @@ final class TextService {
 		$lock_key   = 'aiwmr_clean_lock_' . md5( $post->post_type . '|' . $post_id . '|' . $cleaned['before_hash'] );
 		$lock_token = $this->acquire_clean_lock( $lock_key );
 		if ( ! $lock_token ) {
-			return new \WP_Error( 'aiwmr_clean_busy', __( 'A clean operation is already running for this object.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_clean_busy', __( 'A clean operation is already running for this object.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		try {
 			$existing = $this->find_in_flight_operation( $post->post_type, $post_id, $cleaned['before_hash'] );
@@ -186,17 +186,17 @@ final class TextService {
 			wp_cache_delete( absint( $post_id ), 'posts' );
 			$current_post = get_post( absint( $post_id ) );
 			if ( ! $current_post || $current_post->post_type !== $post->post_type ) {
-				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The post changed while the clean operation was starting; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The post changed while the clean operation was starting; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 			$current_before = (string) $current_post->post_content;
 			if ( ! hash_equals( $cleaned['before_hash'], hash( 'sha256', $current_before ) ) || ( $elementor['changed'] && $this->elementor->read( $post->ID ) !== $elementor['before'] ) ) {
-				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The post changed while the clean operation was starting; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_clean_conflict', __( 'The post changed while the clean operation was starting; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 			$post = $current_post;
 
 			$revision_id = wp_save_post_revision( $post_id );
 			if ( is_wp_error( $revision_id ) ) {
-				return new \WP_Error( 'aiwmr_revision_failed', __( 'A rollback revision could not be created.', 'ai-watermark-remover' ) );
+				return new \WP_Error( 'aiwmr_revision_failed', __( 'A rollback revision could not be created.', 'wta-ai-watermark-remover' ) );
 			}
 			if ( ! $revision_id ) {
 				// WP skips saving a revision whose content matches the newest revision,
@@ -204,14 +204,14 @@ final class TextService {
 				$revision_id = $this->force_revision( $post );
 			}
 			if ( ! $revision_id ) {
-				return new \WP_Error( 'aiwmr_revision_failed', __( 'A rollback revision could not be created.', 'ai-watermark-remover' ) );
+				return new \WP_Error( 'aiwmr_revision_failed', __( 'A rollback revision could not be created.', 'wta-ai-watermark-remover' ) );
 			}
 			$revision = wp_get_post_revision( $revision_id );
 			if ( ! $revision || absint( $revision->post_parent ) !== absint( $post_id ) || ! hash_equals( $cleaned['before_hash'], hash( 'sha256', (string) $revision->post_content ) ) ) {
-				return new \WP_Error( 'aiwmr_revision_unverified', __( 'The rollback revision does not match the original content; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_revision_unverified', __( 'The rollback revision does not match the original content; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 			if ( $elementor['changed'] && ! $this->elementor->backup( $revision_id, $elementor ) ) {
-				return new \WP_Error( 'aiwmr_revision_failed', __( 'The Elementor content could not be backed up, so nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+				return new \WP_Error( 'aiwmr_revision_failed', __( 'The Elementor content could not be backed up, so nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 			}
 			$operation_id = $this->repository->create_operation(
 				array(
@@ -228,11 +228,11 @@ final class TextService {
 				if ( function_exists( 'wp_delete_post_revision' ) ) {
 					wp_delete_post_revision( $revision_id );
 				}
-				return is_wp_error( $operation_id ) ? $operation_id : new \WP_Error( 'aiwmr_operation_create_failed', __( 'The clean operation could not be recorded, so no content was changed.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+				return is_wp_error( $operation_id ) ? $operation_id : new \WP_Error( 'aiwmr_operation_create_failed', __( 'The clean operation could not be recorded, so no content was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 			}
 			// Elementor first, so the post update that purges page caches comes after both changes.
 			$written = ! $elementor['changed'] || $this->elementor->write( $post->ID, $elementor['after'] );
-			$updated = ! $written ? new \WP_Error( 'aiwmr_elementor_write_failed', __( 'The Elementor content could not be updated, so the original was kept.', 'ai-watermark-remover' ), array( 'status' => 500 ) ) : wp_update_post(
+			$updated = ! $written ? new \WP_Error( 'aiwmr_elementor_write_failed', __( 'The Elementor content could not be updated, so the original was kept.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) ) : wp_update_post(
 				wp_slash(
 					array(
 						'ID'           => $post_id,
@@ -253,7 +253,7 @@ final class TextService {
 				if ( ! $state_persisted ) {
 					return new \WP_Error(
 						'aiwmr_operation_failure_unrecorded',
-						__( 'The post was not changed, but the operation failure could not be recorded.', 'ai-watermark-remover' ),
+						__( 'The post was not changed, but the operation failure could not be recorded.', 'wta-ai-watermark-remover' ),
 						array(
 							'status'       => 500,
 							'operation_id' => $operation_id,
@@ -300,35 +300,35 @@ final class TextService {
 	public function rollback( $operation_id, $force = false ) {
 		$operation = $this->repository->get_operation( $operation_id );
 		if ( ! $operation || empty( $operation['object_type'] ) || 'image' === $operation['object_type'] || empty( $operation['revision_id'] ) ) {
-			return new \WP_Error( 'aiwmr_operation_missing', __( 'The rollback operation was not found.', 'ai-watermark-remover' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'aiwmr_operation_missing', __( 'The rollback operation was not found.', 'wta-ai-watermark-remover' ), array( 'status' => 404 ) );
 		}
 		$post = get_post( absint( $operation['object_id'] ) );
 		if ( ! $post || $post->post_type !== $operation['object_type'] ) {
-			return new \WP_Error( 'aiwmr_operation_object_mismatch', __( 'The rollback operation does not belong to this post type.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_operation_object_mismatch', __( 'The rollback operation does not belong to this post type.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		$revision = function_exists( 'wp_get_post_revision' ) ? wp_get_post_revision( absint( $operation['revision_id'] ) ) : false;
 		if ( ! $revision || 'revision' !== $revision->post_type || absint( $revision->post_parent ) !== absint( $post->ID ) ) {
-			return new \WP_Error( 'aiwmr_revision_mismatch', __( 'The rollback revision does not belong to this post.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_revision_mismatch', __( 'The rollback revision does not belong to this post.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		if ( ! preg_match( '/^[a-f0-9]{64}$/', (string) $operation['after_hash'] ) ) {
-			return new \WP_Error( 'aiwmr_operation_incomplete', __( 'The clean operation was not finalized and cannot be rolled back automatically.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_operation_incomplete', __( 'The clean operation was not finalized and cannot be rolled back automatically.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		if ( ! empty( $operation['after_hash'] ) && ! $force ) {
 			$current_hash = $post ? hash( 'sha256', (string) $post->post_content ) : '';
 			if ( ! hash_equals( (string) $operation['after_hash'], (string) $current_hash ) || $this->elementor->changed_since( $post->ID, $revision->ID ) ) {
-				return new \WP_Error( 'aiwmr_rollback_conflict', __( 'The content changed after cleaning; pass force to roll back anyway.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'aiwmr_rollback_conflict', __( 'The content changed after cleaning; pass force to roll back anyway.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 			}
 		}
 		if ( ! preg_match( '/^[a-f0-9]{64}$/', (string) ( $operation['before_hash'] ?? '' ) ) || ! hash_equals( (string) $operation['before_hash'], hash( 'sha256', (string) $revision->post_content ) ) ) {
-			return new \WP_Error( 'aiwmr_revision_unverified', __( 'The rollback revision does not match the original content; nothing was changed.', 'ai-watermark-remover' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'aiwmr_revision_unverified', __( 'The rollback revision does not match the original content; nothing was changed.', 'wta-ai-watermark-remover' ), array( 'status' => 409 ) );
 		}
 		$restored = $this->restore_content_from_revision( $post, $revision );
 		if ( is_wp_error( $restored ) || ! $restored ) {
-			return new \WP_Error( 'aiwmr_restore_failed', __( 'The post revision could not be restored.', 'ai-watermark-remover' ) );
+			return new \WP_Error( 'aiwmr_restore_failed', __( 'The post revision could not be restored.', 'wta-ai-watermark-remover' ) );
 		}
 		$post = get_post( absint( $operation['object_id'] ) );
 		if ( ! $post || ! hash_equals( (string) $operation['before_hash'], hash( 'sha256', (string) $post->post_content ) ) ) {
-			return new \WP_Error( 'aiwmr_restore_unverified', __( 'The post revision was restored but the original content could not be verified.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_restore_unverified', __( 'The post revision was restored but the original content could not be verified.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		if ( ! $this->repository->update_operation(
 			$operation_id,
@@ -339,7 +339,7 @@ final class TextService {
 		) ) {
 			return new \WP_Error(
 				'aiwmr_rollback_state_failed',
-				__( 'The post was restored, but the rollback state could not be recorded.', 'ai-watermark-remover' ),
+				__( 'The post was restored, but the rollback state could not be recorded.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'       => 500,
 					'operation_id' => absint( $operation_id ),

@@ -31,7 +31,7 @@ trait RepositoryRetentionSupport {
 		);
 		$row   = $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Fresh reference check before deletion, prepared above.
 		if ( ! empty( $wpdb->last_error ) || false === $row ) {
-			return new \WP_Error( 'aiwmr_backup_reference_failed', __( 'Backup ownership could not be verified; the file was preserved.', 'ai-watermark-remover' ) );
+			return new \WP_Error( 'aiwmr_backup_reference_failed', __( 'Backup ownership could not be verified; the file was preserved.', 'wta-ai-watermark-remover' ) );
 		}
 		return null !== $row;
 	}
@@ -159,13 +159,13 @@ trait RepositoryRetentionSupport {
 		$type = sanitize_key( $object_type );
 		$id   = absint( $object_id );
 		if ( ! $type || ! $id ) {
-			return new \WP_Error( 'aiwmr_invalid_object', __( 'The requested object is invalid.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aiwmr_invalid_object', __( 'The requested object is invalid.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 		}
 		$table = $wpdb->prefix . 'aiwmr_results';
 		$sql   = $wpdb->prepare( "SELECT id, run_id, object_type, object_id, content_hash, status, findings, created_at FROM {$table} WHERE object_type = %s AND object_id = %d ORDER BY id DESC LIMIT 1", $type, $id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from the trusted WordPress prefix.
 		$row   = $wpdb->get_row( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL is prepared above and reads plugin-owned state.
 		if ( false === $row || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ) {
-			return new \WP_Error( 'aiwmr_result_query_failed', __( 'The persisted scan result could not be read.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_result_query_failed', __( 'The persisted scan result could not be read.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return $row ? $row : null;
 	}
@@ -182,13 +182,13 @@ trait RepositoryRetentionSupport {
 		$id    = absint( $object_id );
 		$limit = max( 1, min( 50, absint( $limit ) ) );
 		if ( ! $type || ! $id ) {
-			return new \WP_Error( 'aiwmr_invalid_object', __( 'The requested object is invalid.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aiwmr_invalid_object', __( 'The requested object is invalid.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 		}
 		$table = $wpdb->prefix . 'aiwmr_operations';
 		$sql   = $wpdb->prepare( "SELECT id, object_type, object_id, mode, status, before_hash, after_hash, revision_id, actor_id, error_code, expires_at, created_at, updated_at FROM {$table} WHERE object_type = %s AND object_id = %d ORDER BY id DESC LIMIT %d", $type, $id, $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from the trusted WordPress prefix.
 		$rows  = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL is prepared above and reads plugin-owned state.
 		if ( false === $rows || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ) {
-			return new \WP_Error( 'aiwmr_operation_query_failed', __( 'The persisted operations could not be read.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_operation_query_failed', __( 'The persisted operations could not be read.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return array_values( (array) $rows );
 	}
@@ -204,7 +204,7 @@ trait RepositoryRetentionSupport {
 		$sql   = $wpdb->prepare( "SELECT id, object_type, object_id, mode, status, actor_id, created_at, expires_at FROM {$table} WHERE status = 'success' AND expires_at > %s ORDER BY id DESC LIMIT %d", current_time( 'mysql', true ), $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from the trusted WordPress prefix and the status value is fixed.
 		$rows  = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL is prepared above and reads plugin-owned state.
 		if ( false === $rows || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ) {
-			return new \WP_Error( 'aiwmr_operation_query_failed', __( 'The persisted operations could not be read.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_operation_query_failed', __( 'The persisted operations could not be read.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return array_values( (array) $rows );
 	}
@@ -225,7 +225,7 @@ trait RepositoryRetentionSupport {
 		$sql  = $wpdb->prepare( "SELECT object_type, object_id, status, created_at FROM {$table} WHERE run_id = %d AND status <> 'clean' AND (findings LIKE %s OR findings LIKE %s) ORDER BY id ASC LIMIT %d", absint( $run_id ), $like( 'confirmed' ), $like( 'probable' ), $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from the trusted WordPress prefix and the status value is fixed.
 		$rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL is prepared above and reads plugin-owned state.
 		if ( false === $rows || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ) {
-			return new \WP_Error( 'aiwmr_result_query_failed', __( 'The batch results could not be read.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_result_query_failed', __( 'The batch results could not be read.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return array_values( (array) $rows );
 	}
@@ -240,13 +240,13 @@ trait RepositoryRetentionSupport {
 		$actor = absint( $actor_id );
 		$limit = max( 1, min( 50, absint( $limit ) ) );
 		if ( ! $actor ) {
-			return new \WP_Error( 'aiwmr_invalid_actor', __( 'The requested actor is invalid.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aiwmr_invalid_actor', __( 'The requested actor is invalid.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 		}
 		$table = $wpdb->prefix . 'aiwmr_runs';
 		$sql   = $wpdb->prepare( "SELECT id, kind, cursor_id, status, processed, findings, errors, created_by, locked_until, created_at, updated_at FROM {$table} WHERE created_by = %d AND kind IN ('posts','images') ORDER BY id DESC LIMIT %d", $actor, $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from the trusted WordPress prefix and Free kinds are fixed.
 		$rows  = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL is prepared above and reads plugin-owned state.
 		if ( false === $rows || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ) {
-			return new \WP_Error( 'aiwmr_run_query_failed', __( 'The persisted batch runs could not be read.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_run_query_failed', __( 'The persisted batch runs could not be read.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		return array_values( (array) $rows );
 	}
@@ -299,7 +299,7 @@ trait RepositoryRetentionSupport {
 		);
 		$ids    = $wpdb->get_col( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL is prepared above and reads plugin-owned history fresh.
 		if ( false === $ids || ( property_exists( $wpdb, 'last_error' ) && ! empty( $wpdb->last_error ) ) ) {
-			return new \WP_Error( 'aiwmr_manual_result_query_failed', __( 'Manual result retention could not read the stored reports.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_manual_result_query_failed', __( 'Manual result retention could not read the stored reports.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 		$count = 0;
 		foreach ( array_map( 'absint', (array) $ids ) as $id ) {

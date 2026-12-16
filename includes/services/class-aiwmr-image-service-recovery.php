@@ -34,7 +34,7 @@ trait ImageServiceRecoverySupport {
 			);
 			return new \WP_Error(
 				'aiwmr_recovery_conflict',
-				__( 'The clean operation could not be finalized and a file changed before recovery; the files were left untouched.', 'ai-watermark-remover' ),
+				__( 'The clean operation could not be finalized and a file changed before recovery; the files were left untouched.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'          => 409,
 					'operation_id'    => absint( $operation_id ),
@@ -47,7 +47,7 @@ trait ImageServiceRecoverySupport {
 		if ( ! empty( $recovery['failed'] ) ) {
 			return new \WP_Error(
 				'aiwmr_restore_incomplete',
-				sprintf( /* translators: %s: comma-separated file names. */ __( 'The clean operation failed and these backups could not be restored automatically: %s.', 'ai-watermark-remover' ), implode( ', ', $recovery['failed'] ) ),
+				sprintf( /* translators: %s: comma-separated file names. */ __( 'The clean operation failed and these backups could not be restored automatically: %s.', 'wta-ai-watermark-remover' ), implode( ', ', $recovery['failed'] ) ),
 				array(
 					'status'          => 500,
 					'operation_id'    => $operation_id,
@@ -58,7 +58,7 @@ trait ImageServiceRecoverySupport {
 		if ( ! $recovery['state_persisted'] ) {
 			return new \WP_Error(
 				'aiwmr_recovery_state_failed',
-				__( 'The clean operation failed and the original files were restored, but the recovery state could not be recorded.', 'ai-watermark-remover' ),
+				__( 'The clean operation failed and the original files were restored, but the recovery state could not be recorded.', 'wta-ai-watermark-remover' ),
 				array(
 					'status'       => 500,
 					'operation_id' => $operation_id,
@@ -92,7 +92,7 @@ trait ImageServiceRecoverySupport {
 		if ( is_wp_error( $result_id ) ) {
 			return $result_id;
 		}
-		return absint( $result_id ) > 0 ? true : new \WP_Error( 'aiwmr_result_save_failed', __( 'The scan result could not be recorded.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+		return absint( $result_id ) > 0 ? true : new \WP_Error( 'aiwmr_result_save_failed', __( 'The scan result could not be recorded.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 	}
 
 	/**

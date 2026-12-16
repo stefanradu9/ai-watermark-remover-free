@@ -61,7 +61,7 @@ final class ContextUi {
 		if ( in_array( $current_type, array( 'post', 'page' ), true ) && $post_id && current_user_can( 'edit_post', $post_id ) ) {
 			add_meta_box(
 				'aiwmr-context-editor',
-				__( 'AI Watermark Remover', 'ai-watermark-remover' ),
+				__( 'WTA – AI Watermark Remover', 'wta-ai-watermark-remover' ),
 				array( $this, 'render_editor' ),
 				$current_type,
 				'side',
@@ -83,7 +83,7 @@ final class ContextUi {
 		}
 
 		$form_fields['aiwmr_context'] = array(
-			'label'        => __( 'AI Watermark Remover', 'ai-watermark-remover' ),
+			'label'        => __( 'WTA – AI Watermark Remover', 'wta-ai-watermark-remover' ),
 			'input'        => 'html',
 			'html'         => $this->panel( 'image', absint( $post->ID ) ),
 			'show_in_edit' => true,
@@ -120,17 +120,17 @@ final class ContextUi {
 				'restUrl' => esc_url_raw( rest_url( 'aiwmr/v1' ) ),
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'i18n'    => array(
-					'clean'      => __( 'Clean and back up', 'ai-watermark-remover' ),
-					'undo'       => __( 'Undo', 'ai-watermark-remover' ),
-					'nothing'    => __( 'Nothing to clean.', 'ai-watermark-remover' ),
-					'foundText'  => __( 'Hidden watermark found. Use Clean and back up to remove it.', 'ai-watermark-remover' ),
-					'foundImage' => __( 'AI metadata found. Use Clean and back up to remove it.', 'ai-watermark-remover' ),
-					'unread'     => __( 'Some files of this image could not be read.', 'ai-watermark-remover' ),
-					'cleaned'    => __( 'Cleaned.', 'ai-watermark-remover' ),
-					'restored'   => __( 'Original restored.', 'ai-watermark-remover' ),
-					'busy'       => __( 'A clean is already running. Try again in a moment.', 'ai-watermark-remover' ),
-					'failed'     => __( 'The action failed. Try again.', 'ai-watermark-remover' ),
-					'saveFirst'  => __( 'Save your changes first.', 'ai-watermark-remover' ),
+					'clean'      => __( 'Clean and back up', 'wta-ai-watermark-remover' ),
+					'undo'       => __( 'Undo', 'wta-ai-watermark-remover' ),
+					'nothing'    => __( 'Nothing to clean.', 'wta-ai-watermark-remover' ),
+					'foundText'  => __( 'Hidden watermark found. Use Clean and back up to remove it.', 'wta-ai-watermark-remover' ),
+					'foundImage' => __( 'AI metadata found. Use Clean and back up to remove it.', 'wta-ai-watermark-remover' ),
+					'unread'     => __( 'Some files of this image could not be read.', 'wta-ai-watermark-remover' ),
+					'cleaned'    => __( 'Cleaned.', 'wta-ai-watermark-remover' ),
+					'restored'   => __( 'Original restored.', 'wta-ai-watermark-remover' ),
+					'busy'       => __( 'A clean is already running. Try again in a moment.', 'wta-ai-watermark-remover' ),
+					'failed'     => __( 'The action failed. Try again.', 'wta-ai-watermark-remover' ),
+					'saveFirst'  => __( 'Save your changes first.', 'wta-ai-watermark-remover' ),
 				),
 			)
 		);
@@ -158,10 +158,10 @@ final class ContextUi {
 	private function panel( $type, $id, $operation = 0 ) {
 		$html  = '<div class="aiwmr-context" data-aiwmr-type="' . esc_attr( $type ) . '" data-aiwmr-object-id="' . absint( $id ) . '" data-aiwmr-operation-id="' . absint( $operation ) . '">';
 		$html .= '<div class="aiwmr-context__actions">';
-		$html .= '<button type="button" class="button button-primary" data-aiwmr-action="scan">' . esc_html__( 'Scan', 'ai-watermark-remover' ) . '</button> ';
-		$html .= '<button type="button" class="button" data-aiwmr-action="clean">' . ( $operation ? esc_html__( 'Undo', 'ai-watermark-remover' ) : esc_html__( 'Clean and back up', 'ai-watermark-remover' ) ) . '</button>';
+		$html .= '<button type="button" class="button button-primary" data-aiwmr-action="scan">' . esc_html__( 'Scan', 'wta-ai-watermark-remover' ) . '</button> ';
+		$html .= '<button type="button" class="button" data-aiwmr-action="clean">' . ( $operation ? esc_html__( 'Undo', 'wta-ai-watermark-remover' ) : esc_html__( 'Clean and back up', 'wta-ai-watermark-remover' ) ) . '</button>';
 		$html .= '</div>';
-		$html .= '<p class="aiwmr-context__message" data-aiwmr-role="message" role="status">' . ( $operation ? esc_html__( 'Cleaned.', 'ai-watermark-remover' ) : '' ) . '</p>';
+		$html .= '<p class="aiwmr-context__message" data-aiwmr-role="message" role="status">' . ( $operation ? esc_html__( 'Cleaned.', 'wta-ai-watermark-remover' ) : '' ) . '</p>';
 		$html .= '</div>';
 		return $html;
 	}

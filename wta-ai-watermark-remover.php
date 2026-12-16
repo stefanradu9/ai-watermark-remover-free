@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: AI Watermark Remover
+ * Plugin Name: WTA – AI Watermark Remover
  * Description: Inspect and clean verified AI-provenance markers from WordPress posts and common image attachments.
- * Version: 0.1.26
+ * Version: 1.0.0
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Author: Stefan Radu
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: ai-watermark-remover
+ * Text Domain: wta-ai-watermark-remover
  * Domain Path: /languages
  *
  * @package AIWatermarkRemover
@@ -18,7 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIWMR_VERSION', '0.1.26' );
+// The GitHub edition uses a different plugin basename but owns the same runtime.
+if ( function_exists( 'aiwmr_plugin' ) ) {
+	if ( defined( 'WP_SANDBOX_SCRAPING' ) && WP_SANDBOX_SCRAPING ) {
+		wp_die( esc_html__( 'Deactivate the previous AI Watermark Remover plugin before activating WTA – AI Watermark Remover.', 'wta-ai-watermark-remover' ) );
+	}
+	return;
+}
+
+define( 'AIWMR_VERSION', '1.0.0' );
 define( 'AIWMR_FILE', __FILE__ );
 define( 'AIWMR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIWMR_URL', plugin_dir_url( __FILE__ ) );
@@ -58,13 +66,15 @@ require_once AIWMR_PATH . 'includes/class-aiwmr-plugin.php';
 register_activation_hook( AIWMR_FILE, array( 'AIWatermarkRemover\\Activator', 'activate' ) );
 register_deactivation_hook( AIWMR_FILE, array( 'AIWatermarkRemover\\Activator', 'deactivate' ) );
 
-/**
- * Return the plugin coordinator.
- *
- * @return AIWatermarkRemover\Plugin
- */
-function aiwmr_plugin() {
-	return AIWatermarkRemover\Plugin::instance();
+if ( ! function_exists( 'aiwmr_plugin' ) ) {
+	/**
+	 * Return the plugin coordinator.
+	 *
+	 * @return AIWatermarkRemover\Plugin
+	 */
+	function aiwmr_plugin() {
+		return AIWatermarkRemover\Plugin::instance();
+	}
 }
 
 aiwmr_plugin()->register_hooks();

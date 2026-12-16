@@ -46,11 +46,11 @@ final class ImageCleaner {
 	public function clean( $bytes, $name, $mode = 'ai-only' ) {
 		$format = $this->scanner->format( $bytes, $name );
 		if ( ! in_array( $mode, array( 'ai-only', 'strip-all' ), true ) ) {
-			return ErrorResult::create( 'aiwmr_invalid_mode', __( 'Unsupported metadata cleaning mode.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_invalid_mode', __( 'Unsupported metadata cleaning mode.', 'wta-ai-watermark-remover' ) );
 		}
 		$before = $this->scanner->inspect( $bytes, $name );
 		if ( 'malformed' === $before['status'] ) {
-			return ErrorResult::create( 'aiwmr_malformed_image', __( 'The image container is malformed or incomplete.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_malformed_image', __( 'The image container is malformed or incomplete.', 'wta-ai-watermark-remover' ) );
 		}
 		if ( 'jpeg' === $format ) {
 			$cleaned = $this->clean_jpeg( $bytes, $mode );
@@ -59,7 +59,7 @@ final class ImageCleaner {
 		} elseif ( 'webp' === $format ) {
 			$cleaned = $this->clean_webp( $bytes, $mode );
 		} else {
-			return ErrorResult::create( 'aiwmr_unsupported_image', __( 'This image format is not supported by the local cleaner.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_unsupported_image', __( 'This image format is not supported by the local cleaner.', 'wta-ai-watermark-remover' ) );
 		}
 
 		if ( ErrorResult::is_error( $cleaned ) ) {
@@ -67,7 +67,7 @@ final class ImageCleaner {
 		}
 		$after = $this->scanner->inspect( $cleaned, $name );
 		if ( 'malformed' === $after['status'] ) {
-			return ErrorResult::create( 'aiwmr_cleaned_image_invalid', __( 'Metadata cleaning would produce an invalid image container.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_cleaned_image_invalid', __( 'Metadata cleaning would produce an invalid image container.', 'wta-ai-watermark-remover' ) );
 		}
 
 		return array(
@@ -91,7 +91,7 @@ final class ImageCleaner {
 	 */
 	private function clean_jpeg( $bytes, $mode ) {
 		if ( ! preg_match( '/^\xFF\xD8\xFF/', $bytes ) ) {
-			return ErrorResult::create( 'aiwmr_invalid_jpeg', __( 'The JPEG signature is invalid.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_invalid_jpeg', __( 'The JPEG signature is invalid.', 'wta-ai-watermark-remover' ) );
 		}
 
 		$out         = substr( $bytes, 0, 2 );
@@ -109,10 +109,10 @@ final class ImageCleaner {
 				break;
 			}
 			if ( ++$items > ImageScanner::MAX_STRUCTURE_ITEMS ) {
-				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG has too many segments to clean safely.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG has too many segments to clean safely.', 'wta-ai-watermark-remover' ) );
 			}
 			if ( 0xFF !== ord( $bytes[ $offset ] ) ) {
-				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG marker stream is malformed.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG marker stream is malformed.', 'wta-ai-watermark-remover' ) );
 			}
 			$marker_start = $offset;
 			while ( $offset < $length && 0xFF === ord( $bytes[ $offset ] ) ) {
@@ -124,7 +124,7 @@ final class ImageCleaner {
 			$marker = ord( $bytes[ $offset ] );
 			++$offset;
 			if ( 0x00 === $marker ) {
-				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG marker stream is malformed.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG marker stream is malformed.', 'wta-ai-watermark-remover' ) );
 			}
 			$start = $marker_start;
 
@@ -139,11 +139,11 @@ final class ImageCleaner {
 				continue;
 			}
 			if ( $offset + 2 > $length ) {
-				return ErrorResult::create( 'aiwmr_truncated_jpeg', __( 'The JPEG segment length is truncated.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_truncated_jpeg', __( 'The JPEG segment length is truncated.', 'wta-ai-watermark-remover' ) );
 			}
 			$segment_length = unpack( 'n', substr( $bytes, $offset, 2 ) )[1];
 			if ( $segment_length < 2 || $offset + $segment_length > $length ) {
-				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG segment length is invalid.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_jpeg', __( 'The JPEG segment length is invalid.', 'wta-ai-watermark-remover' ) );
 			}
 			$segment       = substr( $bytes, $start, 2 + $segment_length );
 			$payload       = substr( $bytes, $offset + 2, $segment_length - 2 );
@@ -163,10 +163,10 @@ final class ImageCleaner {
 		}
 
 		if ( ! $terminated ) {
-			return ErrorResult::create( 'aiwmr_truncated_jpeg', __( 'The JPEG stream ends without a scan or EOI marker.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_truncated_jpeg', __( 'The JPEG stream ends without a scan or EOI marker.', 'wta-ai-watermark-remover' ) );
 		}
 		if ( 0xDA === $marker && false === strpos( (string) substr( $bytes, $sos_offset ), "\xFF\xD9" ) ) {
-			return ErrorResult::create( 'aiwmr_truncated_jpeg', __( 'The JPEG stream ends without an EOI marker.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_truncated_jpeg', __( 'The JPEG stream ends without an EOI marker.', 'wta-ai-watermark-remover' ) );
 		}
 
 		return $out;
@@ -236,7 +236,7 @@ final class ImageCleaner {
 	private function clean_png( $bytes, $mode ) {
 		$signature = "\x89PNG\r\n\x1A\n";
 		if ( 0 !== strpos( $bytes, $signature ) || strlen( $bytes ) < 29 ) {
-			return ErrorResult::create( 'aiwmr_invalid_png', __( 'The PNG signature is invalid.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_invalid_png', __( 'The PNG signature is invalid.', 'wta-ai-watermark-remover' ) );
 		}
 		$out       = $signature;
 		$offset    = 8;
@@ -250,22 +250,22 @@ final class ImageCleaner {
 				break;
 			}
 			if ( ++$chunks > ImageScanner::MAX_STRUCTURE_ITEMS ) {
-				return ErrorResult::create( 'aiwmr_malformed_png', __( 'The PNG has too many chunks to clean safely.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_png', __( 'The PNG has too many chunks to clean safely.', 'wta-ai-watermark-remover' ) );
 			}
 			$chunk_length = unpack( 'N', substr( $bytes, $offset, 4 ) )[1];
 			$type         = substr( $bytes, $offset + 4, 4 );
 			if ( $chunk_length > $length - $offset - 12 ) {
-				return ErrorResult::create( 'aiwmr_malformed_png', __( 'The PNG chunk length is invalid.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_png', __( 'The PNG chunk length is invalid.', 'wta-ai-watermark-remover' ) );
 			}
 			$data         = substr( $bytes, $offset + 8, $chunk_length );
 			$actual_crc   = sprintf( '%u', crc32( $type . $data ) ); // phpcs:ignore Generic.Formatting.MultipleStatementAlignment.NotSameWarning -- Keep the two CRC values readable while normalizing unsigned representations.
 			$expected_crc = sprintf( '%u', unpack( 'N', substr( $bytes, $offset + 8 + $chunk_length, 4 ) )[1] );
 			if ( $actual_crc !== $expected_crc ) {
-				return ErrorResult::create( 'aiwmr_corrupt_png', __( 'A PNG chunk failed its CRC check.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_corrupt_png', __( 'A PNG chunk failed its CRC check.', 'wta-ai-watermark-remover' ) );
 			}
 			if ( ! $seen_ihdr ) {
 				if ( 'IHDR' !== $type || 13 !== $chunk_length ) {
-					return ErrorResult::create( 'aiwmr_malformed_png', __( 'The PNG stream does not start with a valid IHDR chunk.', 'ai-watermark-remover' ) );
+					return ErrorResult::create( 'aiwmr_malformed_png', __( 'The PNG stream does not start with a valid IHDR chunk.', 'wta-ai-watermark-remover' ) );
 				}
 				$seen_ihdr = true;
 			}
@@ -282,14 +282,14 @@ final class ImageCleaner {
 			if ( 'IEND' === $type ) {
 				$seen_iend = true;
 				if ( $offset !== $length ) {
-					return ErrorResult::create( 'aiwmr_png_trailing_data', __( 'The PNG stream contains unknown data after IEND.', 'ai-watermark-remover' ) );
+					return ErrorResult::create( 'aiwmr_png_trailing_data', __( 'The PNG stream contains unknown data after IEND.', 'wta-ai-watermark-remover' ) );
 				}
 				break;
 			}
 		}
 
 		if ( ! $seen_iend ) {
-			return ErrorResult::create( 'aiwmr_truncated_png', __( 'The PNG stream has no valid IEND chunk.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_truncated_png', __( 'The PNG stream has no valid IEND chunk.', 'wta-ai-watermark-remover' ) );
 		}
 
 		return $out;
@@ -331,10 +331,10 @@ final class ImageCleaner {
 	private function clean_webp( $bytes, $mode ) {
 		$length = strlen( $bytes );
 		if ( $length < 12 || 'RIFF' !== substr( $bytes, 0, 4 ) || 'WEBP' !== substr( $bytes, 8, 4 ) ) {
-			return ErrorResult::create( 'aiwmr_invalid_webp', __( 'The WebP RIFF signature is invalid.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_invalid_webp', __( 'The WebP RIFF signature is invalid.', 'wta-ai-watermark-remover' ) );
 		}
 		if ( unpack( 'V', substr( $bytes, 4, 4 ) )[1] !== $length - 8 ) {
-			return ErrorResult::create( 'aiwmr_corrupt_webp', __( 'The WebP RIFF declared size does not match the file.', 'ai-watermark-remover' ) );
+			return ErrorResult::create( 'aiwmr_corrupt_webp', __( 'The WebP RIFF declared size does not match the file.', 'wta-ai-watermark-remover' ) );
 		}
 
 		$entries = array();
@@ -343,15 +343,15 @@ final class ImageCleaner {
 
 		while ( $offset < $length ) {
 			if ( $offset + 8 > $length ) {
-				return ErrorResult::create( 'aiwmr_truncated_webp', __( 'The WebP chunk header is truncated.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_truncated_webp', __( 'The WebP chunk header is truncated.', 'wta-ai-watermark-remover' ) );
 			}
 			if ( ++$chunks > ImageScanner::MAX_STRUCTURE_ITEMS ) {
-				return ErrorResult::create( 'aiwmr_malformed_webp', __( 'The WebP has too many chunks to clean safely.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_webp', __( 'The WebP has too many chunks to clean safely.', 'wta-ai-watermark-remover' ) );
 			}
 			$type = substr( $bytes, $offset, 4 );
 			$size = unpack( 'V', substr( $bytes, $offset + 4, 4 ) )[1];
 			if ( $offset + 8 + $size + ( $size % 2 ) > $length ) {
-				return ErrorResult::create( 'aiwmr_malformed_webp', __( 'The WebP chunk length is invalid.', 'ai-watermark-remover' ) );
+				return ErrorResult::create( 'aiwmr_malformed_webp', __( 'The WebP chunk length is invalid.', 'wta-ai-watermark-remover' ) );
 			}
 			$entries[] = array(
 				'type' => $type,

@@ -314,7 +314,7 @@ final class Rest {
 			return $object;
 		}
 		if ( ! $this->status || ! method_exists( $this->status, 'for_object' ) ) {
-			return new \WP_Error( 'aiwmr_status_unavailable', __( 'The object status service is unavailable.', 'ai-watermark-remover' ), array( 'status' => 503 ) );
+			return new \WP_Error( 'aiwmr_status_unavailable', __( 'The object status service is unavailable.', 'wta-ai-watermark-remover' ), array( 'status' => 503 ) );
 		}
 
 		$result = $this->status->for_object( $this->request_param( $request, 'type' ), $this->request_param( $request, 'object_id' ) );
@@ -338,7 +338,7 @@ final class Rest {
 		$operations = method_exists( $this->repository, 'operations_for_object' ) ? $this->repository->operations_for_object( $type, $object_id, 10 ) : array();
 		$runs       = method_exists( $this->repository, 'recent_runs_for_actor' ) ? $this->repository->recent_runs_for_actor( get_current_user_id(), 10 ) : array();
 		if ( is_wp_error( $latest ) || is_wp_error( $operations ) || is_wp_error( $runs ) ) {
-			return new \WP_Error( 'aiwmr_history_unavailable', __( 'The scan history could not be loaded.', 'ai-watermark-remover' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'aiwmr_history_unavailable', __( 'The scan history could not be loaded.', 'wta-ai-watermark-remover' ), array( 'status' => 500 ) );
 		}
 
 		return rest_ensure_response(
@@ -390,7 +390,7 @@ final class Rest {
 	public function rollback( WP_REST_Request $request ) {
 		$operation = $this->repository->get_operation( $request['operation_id'] );
 		if ( ! $operation ) {
-			return new \WP_Error( 'aiwmr_operation_missing', __( 'The operation was not found.', 'ai-watermark-remover' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'aiwmr_operation_missing', __( 'The operation was not found.', 'wta-ai-watermark-remover' ), array( 'status' => 404 ) );
 		}
 		$result = 'image' === $operation['object_type'] ? $this->image->rollback( $request['operation_id'], (bool) $request['force'] ) : $this->text->rollback( $request['operation_id'], (bool) $request['force'] );
 		return rest_ensure_response( $result );
@@ -447,7 +447,7 @@ final class Rest {
 	private function rollback_permission( $operation_id ) {
 		$operation = method_exists( $this->repository, 'get_operation' ) ? $this->repository->get_operation( absint( $operation_id ) ) : null;
 		if ( ! $operation ) {
-			return new \WP_Error( 'aiwmr_operation_missing', __( 'The operation was not found.', 'ai-watermark-remover' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'aiwmr_operation_missing', __( 'The operation was not found.', 'wta-ai-watermark-remover' ), array( 'status' => 404 ) );
 		}
 		return Validator::object_permission( $operation['object_type'] ?? '', $operation['object_id'] ?? 0 );
 	}

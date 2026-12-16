@@ -43,7 +43,7 @@ final class StatusService {
 		$type = sanitize_key( $object_type );
 		$id   = absint( $object_id );
 		if ( ! $type || ! $id ) {
-			return new \WP_Error( 'aiwmr_invalid_object', __( 'The requested object is invalid.', 'ai-watermark-remover' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aiwmr_invalid_object', __( 'The requested object is invalid.', 'wta-ai-watermark-remover' ), array( 'status' => 400 ) );
 		}
 
 		$result = $this->repository->latest_result( $type, $id );

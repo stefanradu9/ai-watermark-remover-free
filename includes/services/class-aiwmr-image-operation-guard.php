@@ -163,7 +163,7 @@ final class ImageOperationGuard {
 
 		return new \WP_Error(
 			'aiwmr_rollback_partial',
-			sprintf( /* translators: 1: restored count, 2: total count, 3: failed file name, 4: error message. */ __( 'Restored %1$d of %2$d files; %3$s failed: %4$s.', 'ai-watermark-remover' ), count( $restored_names ), count( $manifest ), $failed_entry['name'], $error->get_error_message() ),
+			sprintf( /* translators: 1: restored count, 2: total count, 3: failed file name, 4: error message. */ __( 'Restored %1$d of %2$d files; %3$s failed: %4$s.', 'wta-ai-watermark-remover' ), count( $restored_names ), count( $manifest ), $failed_entry['name'], $error->get_error_message() ),
 			array(
 				'status'          => 500,
 				'operation_id'    => absint( $operation_id ),
