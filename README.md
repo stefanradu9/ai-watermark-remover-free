@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/public/wta.svg" width="70" alt="WTA"></p>
 <h1 align="center">WTA – AI Watermark Remover</h1>
 <p align="center">Find hidden characters in WordPress text and inspect image metadata before you publish.</p>
-<p align="center"><strong><a href="https://github.com/stefanradu9/ai-watermark-remover-free/releases/latest/download/wta-ai-watermark-remover.zip">Download the free plugin</a></strong> · <a href="docs/index.md">User guide</a> · <a href="https://aiwatermarkremoverplugin.com/wordpress-plugin/">Website</a> · <a href="https://github.com/stefanradu9/ai-watermark-remover-free/releases">Releases</a></p>
+<p align="center"><strong><a href="https://github.com/stefanradu9/ai-watermark-remover-free/releases/latest/download/wta-ai-watermark-remover.zip">Download the free plugin</a></strong> · <a href="https://aiwatermarkremoverplugin.com/documentation/">User guide</a> · <a href="https://aiwatermarkremoverplugin.com/wordpress-plugin/">Website</a> · <a href="https://github.com/stefanradu9/ai-watermark-remover-free/releases">Releases</a></p>
 
 **WordPress 6.7+** · **PHP 7.4+** · Tested on WordPress 7.2 · [GPL-2.0-or-later](LICENSE)
 

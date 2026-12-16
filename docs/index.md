@@ -1,25 +1,19 @@
-# WTA – AI Watermark Remover
+# AI Watermark Remover documentation
 
-Use this guide to check your WordPress content before publishing. The Free plugin runs on your site and keeps scan results there.
+Working in WordPress? [Install the free plugin](install.md) and [scan a draft](start.md). For a single image or a block of text outside WordPress, [try the online checker](web.md).
 
-[Download the plugin](https://github.com/stefanradu9/ai-watermark-remover-free/releases/latest/download/wta-ai-watermark-remover.zip) · [Install or upgrade](install.md)
+## Choose a task
 
-## Try a scan without changing anything
-
-1. Save a draft and open **Tools → WTA – AI Watermark Remover** as an administrator.
-2. Under **Scan one object**, choose **Post**. Type part of the title in **Item** and select the draft from the suggestions.
-3. Click **Scan**. Expand **Technical details** to see the findings.
-
-![Single scan showing a finding for a demonstration post, with the rollback form alongside](images/single-scan.png)
-
-The message describes a technical marker. It cannot tell you who wrote the text. You can leave the page here without changing the draft.
-
-## What would you like to do?
-
-| Task | Guide |
+| I want to… | Open this guide |
 | --- | --- |
-| Review invisible characters in a draft | [Posts, pages and Elementor](text.md) |
-| Decide which metadata to keep | [JPEG, PNG and WebP](images.md) |
-| Check many items and choose which ones to clean | [Batch scanning](batch.md) |
-| Reverse an earlier change | [Undo and backups](restore.md) |
-| Understand a partial result or a missing control | [Troubleshooting](help.md) |
+| Check a draft for invisible characters | [Posts, pages and Elementor](text.md) |
+| Keep useful metadata while cleaning a photo | [Image cleanup modes](images.md) |
+| Review many items before changing any of them | [Batch scan and video walkthrough](batch.md) |
+| Recover a previous version | [Undo and backups](restore.md) |
+| Move from the original GitHub release | [Upgrade to WTA](install.md#upgrade-from-an-older-version) |
+
+## What a result means
+
+A scan looks for specific technical markers, such as invisible characters or records of image edits. Those clues alone cannot establish who made the content. The WordPress plugin runs on your site and leaves visible logos and image pixels intact.
+
+[Frequently asked questions](faq.md) · [Troubleshooting](help.md) · [What's new](changes.md) · [WordPress PRO](pro.md)

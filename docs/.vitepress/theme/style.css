@@ -13,3 +13,10 @@
 }
 .vp-doc img { border-radius: 10px; border: 1px solid var(--vp-c-divider); }
 .vp-doc h1 { letter-spacing: -.025em; }
+.trail,.site-links { font-size: 13px; color: var(--vp-c-text-2); }
+.trail { margin-bottom: 20px; }
+.trail a:hover,.site-links a:hover { color:var(--vp-c-brand-1); text-decoration:underline; }
+.site-links { margin-top:40px; padding-top:18px; border-top:1px solid var(--vp-c-divider); display:flex; flex-wrap:wrap; gap:8px 18px; }
+.site-links a:first-child { font-weight:650; margin-right:auto; }
+.vp-doc video { width:100%; display:block; border-radius:12px; border:1px solid var(--vp-c-divider); }
+@media (max-width: 470px) { .VPNavBarTitle .title { font-size:14px; } }
